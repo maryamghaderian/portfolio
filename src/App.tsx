@@ -74,9 +74,7 @@ const projectsBase: ProjectBase[] = [
 
 const experienceBase = [
   { period: '2015–2019', organization: 'Range and Watershed Management Organization' },
-  { period: '2014–2015', organization: 'Sabz Eghlim Caspian' },
-  { period: '2011–2013', organization: 'Abnemood Shomal Shargh' },
-  { period: '2007–2009', organization: 'Abrah Gostar Tadbir' },
+    { period: '2011–2013', organization: 'Abnemood Shomal Shargh' },
 ]
 
 type CertBaseItem = { title: string; issuer: string; image: string; file?: string }
