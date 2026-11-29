@@ -212,12 +212,20 @@ const en: Copy = {
       output: 'Environmental maps and an interactive WebGIS overview of the indicators.',
     },
   },
-  experience: [
-    { title: 'GIS Specialist', arrangement: 'Part-time / Project-based', highlight: '45+ thematic maps · 7,920 ha', description: 'Produced more than 45 thematic GIS maps for rangeland and watershed management studies covering over 7,920 hectares. Organized and analyzed spatial datasets, delivering clear cartographic outputs for land and water assessments, technical reporting, and planning.' },
-    { title: 'GIS Analyst', arrangement: 'Full-time', description: 'Prepared GIS datasets, conducted spatial analyses, and produced thematic maps for environmental and territorial studies. Delivered consistent cartographic outputs to support technical reporting and project assessments.' },
-    { title: 'Technical & GIS Analyst', arrangement: 'Full-time', highlight: '10 sub-basins · 6,755 ha', description: 'Supported spatial assessment of a 6,755-hectare watershed divided into ten sub-basins. Prepared and interpreted GIS datasets and thematic maps to characterize the area and inform watershed evaluation, technical reporting, and planning.' },
-    { title: 'Water Resources GIS Analyst', arrangement: 'Full-time', description: 'Prepared and organized geospatial datasets for water resources and environmental engineering studies. Produced thematic maps and spatial analysis outputs to support technical assessments and project documentation.' },
-  ],
+ experience: [
+  {
+    title: 'GIS Specialist',
+    arrangement: 'Part-time / Project-based',
+    highlight: '45+ thematic maps · 7,920 ha',
+    description: 'Produced more than 45 thematic GIS maps for rangeland and watershed management studies covering over 7,920 hectares. Organized and analyzed spatial datasets, delivering clear cartographic outputs for land and water assessments, technical reporting, and planning.'
+  },
+  {
+    title: 'Technical & GIS Analyst',
+    arrangement: 'Full-time',
+    highlight: '10 sub-basins · 6,755 ha',
+    description: 'Supported spatial assessment of a 6,755-hectare watershed divided into ten sub-basins. Prepared and interpreted GIS datasets and thematic maps to characterize the area and inform watershed evaluation, technical reporting, and planning.'
+  },
+],
   skills: [
     { number: '01', title: 'GIS & Spatial Analysis', label: 'Core expertise', summary: 'Spatial data processing, analysis and thematic mapping for environmental and territorial applications.', tools: ['QGIS', 'ArcGIS Pro', 'Spatial data processing', 'Thematic cartography', 'Coordinate systems & projections', 'Spatial data harmonization'] },
     { number: '02', title: 'Remote Sensing & EO', label: 'Core expertise', summary: 'Processing and interpretation of optical and radar imagery for environmental monitoring and spatial analysis.', tools: ['Sentinel-1 / Sentinel-2', 'ESA SNAP', 'SNAPHU', 'SAR / InSAR workflows', 'NDVI / NDWI', 'Raster analysis'] },
@@ -332,11 +340,20 @@ const it: Copy = {
       output: 'Mappe ambientali e una panoramica WebGIS interattiva degli indicatori.',
     },
   },
-  experience: [
-    { title: 'Specialista GIS', arrangement: 'Part-time / Su progetto', highlight: '45+ mappe tematiche · 7.920 ha', description: "Ho prodotto oltre 45 mappe tematiche GIS per studi sulla gestione di pascoli e bacini idrografici relativi a più di 7.920 ettari. Ho organizzato e analizzato dati spaziali, realizzando elaborati cartografici per valutazioni territoriali e idriche, relazioni tecniche e pianificazione." },
-    { title: 'Analista GIS', arrangement: 'Tempo pieno', description: "Ho preparato dataset GIS, svolto analisi spaziali e prodotto mappe tematiche per studi ambientali e territoriali. Ho fornito elaborati cartografici coerenti a supporto delle valutazioni progettuali e della documentazione tecnica." },
-    { title: 'Analista Tecnico e GIS', arrangement: 'Tempo pieno', highlight: '10 sottobacini · 6.755 ha', description: "Ho contribuito alla valutazione spaziale di un bacino idrografico di 6.755 ettari suddiviso in dieci sottobacini. Ho preparato e interpretato dataset GIS e mappe tematiche per descrivere il territorio e supportare valutazioni del bacino, relazioni tecniche e pianificazione." },
-    { title: 'Analista GIS per le Risorse Idriche', arrangement: 'Tempo pieno', description: "Ho preparato e organizzato dataset geospaziali per studi sulle risorse idriche e sull'ingegneria ambientale. Ho prodotto mappe tematiche ed elaborati di analisi spaziale a supporto delle valutazioni tecniche e della documentazione di progetto." },
+experience: [
+  {
+    title: 'Specialista GIS',
+    arrangement: 'Part-time / Su progetto',
+    highlight: '45+ mappe tematiche · 7.920 ha',
+    description: "Ho prodotto oltre 45 mappe tematiche GIS per studi sulla gestione di pascoli e bacini idrografici relativi a più di 7.920 ettari. Ho organizzato e analizzato dati spaziali, realizzando elaborati cartografici per valutazioni territoriali e idriche, relazioni tecniche e pianificazione."
+  },
+  {
+    title: 'Analista Tecnico e GIS',
+    arrangement: 'Tempo pieno',
+    highlight: '10 sottobacini · 6.755 ha',
+    description: "Ho contribuito alla valutazione spaziale di un bacino idrografico di 6.755 ettari suddiviso in dieci sottobacini. Ho preparato e interpretato dataset GIS e mappe tematiche per descrivere il territorio e supportare valutazioni del bacino, relazioni tecniche e pianificazione."
+  },
+],tematiche ed elaborati di analisi spaziale a supporto delle valutazioni tecniche e della documentazione di progetto." },
   ],
   skills: [
     { number: '01', title: 'GIS e analisi spaziale', label: 'Competenza chiave', summary: 'Elaborazione e analisi dei dati spaziali e cartografia tematica per applicazioni ambientali e territoriali.', tools: ['QGIS', 'ArcGIS Pro', 'Elaborazione di dati spaziali', 'Cartografia tematica', 'Sistemi di coordinate e proiezioni', 'Armonizzazione dei dati spaziali'] },
