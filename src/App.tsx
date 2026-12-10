@@ -353,8 +353,7 @@ experience: [
     highlight: '10 sottobacini · 6.755 ha',
     description: "Ho contribuito alla valutazione spaziale di un bacino idrografico di 6.755 ettari suddiviso in dieci sottobacini. Ho preparato e interpretato dataset GIS e mappe tematiche per descrivere il territorio e supportare valutazioni del bacino, relazioni tecniche e pianificazione."
   },
-],tematiche ed elaborati di analisi spaziale a supporto delle valutazioni tecniche e della documentazione di progetto." },
-  ],
+],
   skills: [
     { number: '01', title: 'GIS e analisi spaziale', label: 'Competenza chiave', summary: 'Elaborazione e analisi dei dati spaziali e cartografia tematica per applicazioni ambientali e territoriali.', tools: ['QGIS', 'ArcGIS Pro', 'Elaborazione di dati spaziali', 'Cartografia tematica', 'Sistemi di coordinate e proiezioni', 'Armonizzazione dei dati spaziali'] },
     { number: '02', title: 'Telerilevamento e EO', label: 'Competenza chiave', summary: "Elaborazione e interpretazione di immagini ottiche e radar per il monitoraggio ambientale e l'analisi spaziale.", tools: ['Sentinel-1 / Sentinel-2', 'ESA SNAP', 'SNAPHU', 'Flussi di lavoro SAR / InSAR', 'NDVI / NDWI', 'Analisi raster'] },
