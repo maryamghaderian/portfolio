@@ -547,10 +547,13 @@ function ProjectLocationMap({ siteId, lang }: { siteId: 'agrion' | 'amatrice' | 
       if (stopped || !mapElement.current) return
       map = L.map(mapElement.current, { scrollWheelZoom: false, zoomControl: true, dragging: true })
         .setView([site.lat, site.lng], site.zoom)
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
-      }).addTo(map)
+      
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  referrerPolicy: 'strict-origin-when-cross-origin',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
+}).addTo(map)
+
       L.circleMarker([site.lat, site.lng], {
         radius: 9, color: '#d6b87a', weight: 2, fillColor: '#d6b87a', fillOpacity: .65,
       }).addTo(map)
