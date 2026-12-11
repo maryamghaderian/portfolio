@@ -1,3 +1,4 @@
+import EarthExplorer from './EarthExplorer'
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent as RMouseEvent, type ReactNode } from 'react'
 
 /* ==================================================================== */
@@ -594,6 +595,8 @@ function App() {
   const [selectedAlbumId, setSelectedAlbumId] = useState<string | null>(null)
   const [selectedCertificateIndex, setSelectedCertificateIndex] = useState(0)
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null)
+  const [atlasSite, setAtlasSite] = useState<'agrion' | 'amatrice' | 'turin'>('agrion')
+  const [showAtlasMap, setShowAtlasMap] = useState(false)
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'sent' | 'activation' | 'timeout' | 'error'>('idle')
 
   const t = COPY[lang]
@@ -905,7 +908,116 @@ function App() {
           .char,.line-in{opacity:1;transform:none;animation:none}
           .marquee-track,.floaty,.spin-slow,.spin-rev,.gold-text,.hero-name-effect{animation:none;filter:none;transform:none}
         }
-      `}</style>
+      
+        /* Custom geospatial navigation */
+
+        .geo-navbar {
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border-bottom: 1px solid var(--line-s);
+          box-shadow: 0 8px 32px rgba(0,0,0,.06);
+        }
+
+        .geo-brand-icon {
+          transition: transform .6s ease;
+        }
+
+        .geo-brand:hover .geo-brand-icon {
+          transform: rotate(-12deg) scale(1.05);
+        }
+
+        .geo-nav-link {
+          font-size: 12px;
+          font-weight: 500;
+          letter-spacing: .06em;
+          text-transform: none;
+          padding: 10px 5px;
+        }
+
+        .geo-nav-link:hover,
+        .geo-nav-link[aria-current='location'] {
+          color: var(--accent,#39B8A0);
+        }
+
+        .geo-nav-link > span {
+          background: var(--accent,#39B8A0);
+          height: 2px;
+        }
+
+        :root[data-theme='light'] .geo-nav-link:hover,
+        :root[data-theme='light'] .geo-nav-link[aria-current='location'] {
+          color: #176B60;
+        }
+
+        :root[data-theme='light'] .geo-nav-link > span {
+          background: #176B60;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .geo-brand-icon {
+            transition: none;
+          }
+
+          .geo-brand:hover .geo-brand-icon {
+            transform: none;
+          }
+        }
+
+
+        .geo-project-card {
+          transition: border-color .3s ease,
+                      box-shadow .3s ease,
+                      transform .3s ease;
+        }
+
+        .geo-project-card:hover {
+          transform: translateY(-4px);
+          border-color: var(--accent,#39B8A0);
+          box-shadow: 0 24px 60px -30px rgba(0,0,0,.4);
+        }
+
+        .geo-project-button {
+          background: #39B8A0;
+          color: #0B1422;
+          transition: filter .2s ease;
+        }
+
+        :root[data-theme='light'] .geo-project-button {
+          background: #176B60;
+          color: white;
+        }
+
+        .geo-project-button:hover {
+          filter: brightness(1.08);
+        }
+
+        .geo-atlas-option:hover,
+        .geo-atlas-option[aria-pressed='true'] {
+          border-color: var(--accent,#39B8A0);
+          background: var(--panel);
+        }
+
+        .geo-atlas [role='region'] {
+          height: 350px;
+        }
+
+        .geo-project-button:focus-visible,
+        .geo-atlas-option:focus-visible {
+          outline: 2px solid var(--gold);
+          outline-offset: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .geo-project-card,
+          .geo-project-card img {
+            transition: none;
+          }
+          .geo-project-card:hover,
+          .geo-project-card:hover img {
+            transform: none;
+          }
+        }
+`}</style>
 
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-g focus:px-5 focus:py-3 focus:text-sm focus:font-semibold c-on">{t.ui.skip}</a>
 
@@ -918,12 +1030,83 @@ function App() {
       </div>
 
       {/* ------------------------------ HEADER ------------------------------ */}
-      <header className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ${scrolled ? 'bd-s backdrop-blur-xl' : 'border-transparent'}`} style={{ background: scrolled ? 'var(--hdr)' : 'transparent' }}>
+      <header className={`geo-navbar fixed inset-x-0 top-0 z-[60] border-b transition-all duration-500 ${scrolled ? 'bd-s backdrop-blur-xl' : 'border-transparent'}`} style={{ background: 'var(--hdr)' }}>
         <div className={`mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-6 transition-all duration-500 lg:px-12 ${scrolled ? 'h-[72px]' : 'h-[96px]'}`}>
-          <a href="#home" aria-label={`${t.ui.portfolio} — Home`} className="group flex items-center gap-4">
-            <span className="font-display gh-fill grid h-11 w-11 place-items-center rounded-full border bd-x text-[19px] italic c-gold transition-all duration-500">MG</span>
-            <span className="hidden text-[14px] font-semibold uppercase tracking-[.22em] c-soft sm:block">{t.ui.portfolio}</span>
-          </a>
+          <a
+  href="#home"
+  data-geo-brand="true"
+  aria-label="Maryam Ghaderian - Home"
+  className="geo-brand group flex shrink-0 items-center gap-3"
+>
+  <svg
+    viewBox="0 0 64 64"
+    className="geo-brand-icon h-12 w-12"
+    aria-hidden="true"
+  >
+    <circle
+      cx="32" cy="32" r="29"
+      fill="none"
+      stroke="var(--accent,#39B8A0)"
+      strokeWidth="1"
+      strokeDasharray="2 5"
+    />
+
+    {[1, .8, .6].map((scale, i) => (
+      <path
+        key={i}
+        d="M-21 -10 C-13 -29 17 -25 22 -6 C33 13 4 29 -15 20 C-29 12 -30 0 -21 -10Z"
+        transform={`translate(32 32) scale(${scale})`}
+        stroke="var(--gold)"
+        strokeWidth=".9"
+        fill="none"
+        opacity=".65"
+      />
+    ))}
+
+    <rect
+      x="14" y="22"
+      width="36" height="20"
+      rx="3"
+      fill="var(--bg)"
+    />
+
+    <text
+      x="32" y="38"
+      textAnchor="middle"
+      fontSize="19"
+      fontFamily="Inter, sans-serif"
+      fontWeight="600"
+      fill="var(--gold)"
+      letterSpacing="-1"
+    >
+      MG
+    </text>
+
+    <circle
+      cx="51" cy="13" r="2.8"
+      fill="var(--accent,#39B8A0)"
+    />
+  </svg>
+
+  <span className="hidden flex-col sm:flex">
+    <span className="c-ink text-[12px] font-semibold tracking-[.10em]">
+      MARYAM GHADERIAN
+    </span>
+
+    <span
+      className="mt-1 text-[9px] font-medium tracking-[.19em]"
+      style={{
+        color: theme === 'dark'
+          ? '#39B8A0'
+          : '#176B60'
+      }}
+    >
+      {lang === 'it'
+        ? 'PORTFOLIO GEOSPAZIALE'
+        : 'GEOSPATIAL PORTFOLIO'}
+    </span>
+  </span>
+</a>
 
           <nav className="hidden items-center gap-5 xl:flex" aria-label="Main navigation">
             {navHrefs.map((href, i) => (
@@ -932,7 +1115,7 @@ function App() {
                 href={href}
                 onClick={() => setActiveSection(href)}
                 aria-current={activeSection === href ? 'location' : undefined}
-                className={`group relative py-2 text-[14px] font-medium uppercase tracking-[.09em] transition-colors duration-300 hv-hi focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--gold)] ${activeSection === href ? 'c-gold' : 'c-soft'}`}
+                className={`geo-nav-link group relative py-2 text-[14px] font-medium uppercase tracking-[.09em] transition-colors duration-300 hv-hi focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--gold)] ${activeSection === href ? 'c-gold' : 'c-soft'}`}
               >
                 {t.nav[i]}
                 <span aria-hidden="true" className={`absolute -bottom-0.5 left-1/2 h-px -translate-x-1/2 bg-g transition-all duration-500 ${activeSection === href ? 'w-full opacity-100' : 'w-0 opacity-0 group-hover:w-full group-hover:opacity-100'}`} />
@@ -1000,68 +1183,184 @@ function App() {
 
       <main id="main">
         {/* ------------------------------ HERO ------------------------------ */}
-        <section id="home" className="relative isolate overflow-hidden">
-          {/* Clean, solid gradient only: no decorative layers or SVG patterns. */}
+        <section
+  id="home"
+  className="relative isolate overflow-hidden"
+  style={{
+    background: theme === 'dark'
+      ? 'linear-gradient(120deg,#0B1422,#112332,#183A42)'
+      : 'linear-gradient(120deg,#F7F8F5,#EDF3F0,#E2EEEA)'
+  }}
+>
+  {/* Custom geospatial visual identity */}
+  <svg
+    data-geo-signature="true"
+    aria-hidden="true"
+    viewBox="0 0 900 700"
+    preserveAspectRatio="xMaxYMid slice"
+    className="pointer-events-none absolute inset-y-0 right-0 -z-10 h-full w-full lg:w-[78%]"
+    style={{
+      opacity: theme === 'dark' ? 0.48 : 0.28,
+      maskImage: 'linear-gradient(to right, transparent, black 48%)'
+    }}
+  >
+    <defs>
+      <radialGradient id="geo-halo">
+        <stop offset="0%" stopColor="#39B8A0" stopOpacity=".16" />
+        <stop offset="100%" stopColor="#39B8A0" stopOpacity="0" />
+      </radialGradient>
+    </defs>
 
-          <div className="mx-auto grid max-w-[1500px] items-center gap-16 px-6 pb-24 pt-40 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-10 lg:px-12 lg:pb-32 lg:pt-44">
-            <div className="relative z-10 min-w-0">
-              <p className="hero-name-line font-display c-ink mt-0 text-[clamp(1.9rem,5.7vw,6.2rem)] font-medium leading-[.92] tracking-[-.03em]">
-                <span className="hero-name-effect gold-text inline-block">Maryam</span>{' '}
-                <span className="hero-name-effect gold-text ml-[.11em] inline-block italic">Ghaderian</span>
-              </p>
+    <circle
+      cx="680"
+      cy="350"
+      r="420"
+      fill="url(#geo-halo)"
+    />
 
-              <Reveal delay={300}>
-                <h1 className="font-display c-ink mt-10 text-[clamp(1.6rem,2.6vw,2.5rem)] font-normal tracking-[-.01em]">{t.ui.role}</h1>
-                <h2 className="c-soft mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-medium uppercase tracking-[.18em]">
-                  {t.ui.sub1} <span className="c-gold">◆</span> {t.ui.sub2} <span className="c-gold">◆</span> {t.ui.sub3}
-                </h2>
-              </Reveal>
+    {Array.from({ length: 24 }, (_, i) => (
+      <path
+        key={i}
+        d="M-110 -35 C-50 -140 85 -140 120 -65 C180 15 90 55 130 125 C20 185 -125 100 -110 -35Z"
+        transform={`translate(660 320) rotate(-18) scale(${0.35 + i * 0.17})`}
+        fill="none"
+        stroke={theme === 'dark' ? '#39B8A0' : '#176B60'}
+        strokeWidth=".9"
+        vectorEffect="non-scaling-stroke"
+        opacity={i % 5 === 0 ? 0.9 : 0.45}
+      />
+    ))}
 
-              <Reveal delay={420}>
-                <p className="font-display c-hi mt-10 text-[clamp(1.5rem,2.3vw,2.2rem)] italic leading-[1.25]">{t.ui.tagline}</p>
-                <p className="c-body mt-6 max-w-[640px] text-[clamp(1.02rem,1.25vw,1.18rem)] font-light leading-[1.9]">{t.ui.heroText}</p>
-              </Reveal>
+    <g
+      fill="none"
+      stroke={theme === 'dark' ? '#C8AA72' : '#806126'}
+      strokeWidth="1"
+      opacity=".65"
+    >
+      <circle cx="660" cy="320" r="210" strokeDasharray="3 12" />
+      <circle cx="660" cy="320" r="290" strokeDasharray="2 16" />
+      <path d="M660 10 V690 M350 320 H890" strokeDasharray="5 14" />
+    </g>
+  </svg>
 
-              <Reveal delay={540} className="mt-12">
-                <div className="flex flex-wrap items-center gap-5">
-                  <Magnetic>
-                    <a href={publicAsset("/Maryam_Ghaderian_CV.pdf")} download="Maryam_Ghaderian_CV.pdf" aria-label={t.ui.downloadCv} className="btn-gold group inline-flex min-h-[56px] items-center justify-center gap-3 rounded-full px-9 text-[13px] font-semibold uppercase tracking-[.22em]">
-                      {t.ui.downloadCv} <IconArrow />
-                    </a>
-                  </Magnetic>
-                  <div className="flex items-center gap-3">
-                    {([{ name: 'linkedin', label: 'LinkedIn', url: contact.linkedin }, { name: 'github', label: 'GitHub', url: contact.github }] as { name: SocialName; label: string; url: string }[]).map(s => (
-                      <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="hv-fill flex h-[54px] w-[54px] items-center justify-center rounded-full border bd-x c-gold transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_10px_40px_-8px_var(--glow-gold)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold-hi)]">
-                        <SocialIcon name={s.name} />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 opacity-[.06]"
+    style={{
+      backgroundImage: 'linear-gradient(var(--soft) 1px, transparent 1px), linear-gradient(90deg, var(--soft) 1px, transparent 1px)',
+      backgroundSize: '64px 64px'
+    }}
+  />
 
-              
-            </div>
+  <div className="mx-auto grid max-w-[1500px] items-center gap-16 px-6 pb-24 pt-40 lg:grid-cols-[1.25fr_.75fr] lg:px-12 lg:pt-44">
 
-            {/* portrait */}
-            <Reveal delay={300} className="relative mx-auto w-full max-w-[430px] lg:justify-self-end">
-              <div className="relative">
+    <div className="relative min-w-0">
+      <p className="mb-7 text-xs font-semibold uppercase tracking-[.2em]"
+        style={{color: theme === 'dark' ? '#39B8A0' : '#176B60'}}>
+        {lang === 'it' ? 'Scienze e tecnologie geospaziali' : 'Geospatial Science & Technology'}
+      </p>
 
-                <div className="relative">
-                  <div aria-hidden="true" className="absolute -right-3 top-4 h-full w-full rounded-t-[999px] rounded-b-[28px] border bd-x opacity-35" />
-                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[999px] rounded-b-[28px] bg-gradient-to-b from-[var(--g2)] via-[var(--g1)] to-[var(--g2)] p-[2px] shadow-[0_40px_120px_-30px_var(--shadow),0_0_80px_-20px_var(--glow-gold)]">
-                    <div className="h-full w-full overflow-hidden rounded-t-[999px] rounded-b-[26px] bg-[var(--panel)]">
-                      {!photoFailed ? (
-                        <img src={publicAsset("/maryam-profile.png")} alt="Portrait of Maryam Ghaderian" className="h-full w-full object-cover object-[center_28%]" decoding="async" onError={() => setPhotoFailed(true)} />
-                      ) : (
-                        <div className="font-display c-gold grid h-full place-items-center text-[110px] italic">MG</div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
+      <h1 className="font-body c-ink text-[clamp(2.7rem,6.5vw,6.8rem)] font-semibold leading-[1.02] tracking-[-.065em]">
+        <span className="block">Maryam</span>
+        <span className="c-gold block">Ghaderian</span>
+      </h1>
+
+      <div className="mt-7 h-px w-20 bg-g" />
+
+      <h2 className="font-body c-ink mt-7 text-[clamp(1.3rem,2.4vw,2.2rem)] font-medium">
+        {t.ui.role}
+      </h2>
+
+      <p className="c-soft mt-4 text-sm leading-relaxed">
+        {t.ui.sub1} · {t.ui.sub2} · {t.ui.sub3}
+      </p>
+
+      <p className="c-hi mt-8 text-xl font-medium">
+        {t.ui.tagline}
+      </p>
+
+      <p className="c-body mt-4 max-w-[610px] text-[17px] leading-[1.9]">
+        {t.ui.heroText}
+      </p>
+
+      <div className="mt-9 flex flex-wrap items-center gap-4">
+        <a
+          href="#projects"
+          className="inline-flex min-h-[54px] items-center gap-4 rounded-lg px-7 text-sm font-semibold transition hover:-translate-y-1"
+          style={{
+            background: theme === 'dark' ? '#39B8A0' : '#176B60',
+            color: theme === 'dark' ? '#0B1422' : '#FFFFFF'
+          }}
+        >
+          {lang === 'it' ? 'Esplora i progetti' : 'Explore my work'}
+          <IconArrow diagonal />
+        </a>
+
+        <a
+          href={publicAsset("/Maryam_Ghaderian_CV.pdf")}
+          download="Maryam_Ghaderian_CV.pdf"
+          className="btn-ghost inline-flex min-h-[54px] items-center gap-3 rounded-lg px-7 text-sm font-semibold"
+        >
+          {t.ui.downloadCv}
+          <IconArrow />
+        </a>
+      </div>
+
+      <div className="mt-8 flex items-center gap-3">
+        {([
+          {name:'linkedin', label:'LinkedIn', url:contact.linkedin},
+          {name:'github', label:'GitHub', url:contact.github}
+        ] as {name:SocialName; label:string; url:string}[]).map(s => (
+          <a
+            key={s.name}
+            href={s.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={s.label}
+            className="hv-fill c-gold grid h-11 w-11 place-items-center rounded-lg border bd-x transition"
+          >
+            <SocialIcon name={s.name} />
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <Reveal className="relative mx-auto w-full max-w-[420px]">
+      <div className="relative rounded-2xl border bd-x p-3">
+
+        <div className="absolute -right-3 -top-3 h-12 w-12 rounded-tr-lg border-r-2 border-t-2 border-[var(--gold)]" />
+
+        <div className="absolute -bottom-3 -left-3 h-12 w-12 rounded-bl-lg border-b-2 border-l-2 border-[var(--gold)]" />
+
+        <div className="aspect-[4/5] overflow-hidden rounded-xl bg-[var(--panel)]">
+          {!photoFailed ? (
+            <img
+              src={publicAsset("/maryam-profile.png")}
+              alt="Portrait of Maryam Ghaderian"
+              className="h-full w-full object-cover object-[center_28%]"
+              onError={() => setPhotoFailed(true)}
+            />
+          ) : (
+            <div className="c-gold grid h-full place-items-center text-7xl">MG</div>
+          )}
+        </div>
+
+        <div className="mt-4 flex items-center justify-between gap-3 px-1">
+          <div>
+            <p className="c-ink text-sm font-semibold">Maryam Ghaderian</p>
+            <p className="c-soft mt-1 text-xs">Geospatial Analyst</p>
           </div>
-        </section>
+          <span className="c-gold text-xs font-semibold">MSc · 2026</span>
+        </div>
+      </div>
+
+      <p className="c-soft mt-7 text-xs font-medium uppercase tracking-[.15em]">
+        Torino, Italy
+      </p>
+    </Reveal>
+
+  </div>
+</section>
 
         {/* Education — three verified degrees. The university names stay on one line on desktop. */}
         <section aria-labelledby="education-heading" className="border-y bd-s bg-alt">
@@ -1087,68 +1386,248 @@ function App() {
         </section>
 
         {/* ----------------------------- PROJECTS ----------------------------- */}
-        <section id="projects" className="relative py-20 lg:py-28">
-          <div className="mx-auto max-w-[1500px] px-6 lg:px-12">
-            <SectionHeading eyebrow="" title={t.ui.projectsTitle} />
+        <section
+  id="projects"
+  data-geo-gallery="true"
+  className="relative py-24 lg:py-32"
+>
+  <div className="mx-auto max-w-[1500px] px-6 lg:px-12">
 
-            <div className="space-y-20 lg:space-y-28">
-              {projects.map((project, i) => {
-                const flip = i % 2 === 1
-                return (
-                  <article key={project.index} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-                    <Reveal className={flip ? 'lg:order-2 lg:col-span-7' : 'lg:col-span-7'}>
-                      <div className="shot-wrap relative">
-                        <div aria-hidden="true" className={`absolute -z-10 h-full w-full rounded-[6px] border bd ${flip ? '-left-4 top-4' : '-right-4 top-4'}`} />
-                        <div className="panel overflow-hidden rounded-[6px] border bd p-3 shadow-[0_40px_90px_-40px_var(--shadow)] sm:p-4">
-                          <div className={`bg-alt relative flex w-full items-center justify-center overflow-hidden rounded-[3px] ${project.index === '02' ? 'aspect-[10/7]' : 'aspect-[16/9]'}`}>
-                            {project.compare ? (
-                              <CompareSlider before={project.compare.before} after={project.compare.after} alt={project.title} labels={{ before: t.ui.cmpBefore, after: t.ui.cmpAfter, aria: t.ui.cmpAria }} />
-                            ) : project.image ? (
-                              <img src={project.image} alt={`${project.title} — actual project map or interface`} loading="lazy" decoding="async" className="shot block h-full w-full object-contain object-center" />
-                            ) : (
-                              <div className="h-full w-full bg-alt" aria-hidden="true" />
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </Reveal>
+    <div className="mb-14">
+      <p className="mb-5 text-xs font-semibold uppercase tracking-[.25em]"
+        style={{color: theme === 'dark' ? '#39B8A0' : '#176B60'}}>
+        01 / {lang === 'it' ? 'Progetti selezionati' : 'Selected Work'}
+      </p>
 
-                    <Reveal delay={150} className={flip ? 'lg:order-1 lg:col-span-5' : 'lg:col-span-5'}>
-                      <div className="relative">
-                        <p className="c-gold relative text-[11px] font-semibold uppercase tracking-[.32em]">{project.field}</p>
-                        <h3 className="font-display c-ink relative mt-5 text-[clamp(2.2rem,3.6vw,3.6rem)] font-medium leading-[1.06] tracking-[-.015em]">{project.title}</h3>
-                        <p className="c-body relative mt-6 text-[17px] font-normal leading-[1.8]">{project.description}</p>
-                        <p className="c-soft relative mt-5 border-l bd-x pl-4 text-[14px] leading-[1.7]">{project.detail}</p>
-                        <ul className="relative mt-6 flex flex-wrap gap-2" aria-label={`${project.title} tools`}>
-                          {project.tools.map(tool => (
-                            <li key={tool} className="c-hi rounded-full border bd px-4 py-1.5 text-[11px] font-medium uppercase tracking-[.16em]">{tool}</li>
-                          ))}
-                        </ul>
-                        {project.index === '02' && <ProjectLocationMap siteId="amatrice" lang={lang} />}
-                        {project.index === '03' && <ProjectLocationMap siteId="turin" lang={lang} />}
-                        {project.index === '01' && <ProjectLocationMap siteId="agrion" lang={lang} />}
-                        <div className="relative mt-10 flex flex-wrap items-center gap-4">
-                          <Magnetic>
-                            <button type="button" onClick={() => setSelectedProjectId(project.index)} className="btn-gold group inline-flex min-h-[52px] items-center gap-3 rounded-full px-8 text-[12px] font-semibold uppercase tracking-[.22em]">
-                              {t.ui.caseStudy} <IconArrow />
-                            </button>
-                          </Magnetic>
-                          <a href={project.linkedinPost} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} — LinkedIn`} className="btn-ghost group inline-flex min-h-[52px] items-center gap-3 rounded-full px-7 text-[12px] font-semibold uppercase tracking-[.22em]">
-                            {t.ui.linkedin} <IconArrow diagonal />
-                          </a>
-                          <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} — GitHub`} className="btn-ghost group inline-flex min-h-[52px] items-center gap-3 rounded-full px-7 text-[12px] font-semibold uppercase tracking-[.22em]">
-                            {t.ui.github} <IconArrow diagonal />
-                          </a>
-                        </div>
-                      </div>
-                    </Reveal>
-                  </article>
-                )
-              })}
+      <h2 className="c-ink font-body text-[clamp(2.4rem,5vw,5.5rem)] font-semibold leading-[1.05] tracking-[-.055em]">
+        {lang === 'it' ? 'Esplorare la Terra.' : 'Exploring Earth.'}
+        <span className="c-gold mt-2 block">
+          {lang === 'it' ? 'Comprendere il cambiamento.' : 'Understanding Change.'}
+        </span>
+      </h2>
+
+      <p className="c-soft mt-6 max-w-[700px] text-lg leading-relaxed">
+        {lang === 'it'
+          ? 'Progetti di analisi spaziale, osservazione della Terra e monitoraggio ambientale.'
+          : 'Selected projects across spatial science, Earth observation and environmental analysis.'}
+      </p>
+    </div>
+
+    <div className="grid gap-6 lg:grid-cols-2">
+
+      {projects.map((project, i) => (
+
+        <Reveal key={project.index}
+          className={i === 0 ? 'lg:col-span-2' : ''}
+          delay={i * 90}>
+
+          <article className={`geo-project-card group grid h-full overflow-hidden rounded-2xl border bd bg-[var(--panel)] ${i === 0 ? 'lg:grid-cols-[1.3fr_1fr]' : ''}`}>
+
+            <div className="relative flex min-w-0 items-center justify-center overflow-hidden bg-alt p-4 sm:p-6">
+
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
+
+                {project.compare ? (
+                  <CompareSlider
+                    before={project.compare.before}
+                    after={project.compare.after}
+                    alt={project.title}
+                    labels={{
+                      before:t.ui.cmpBefore,
+                      after:t.ui.cmpAfter,
+                      aria:t.ui.cmpAria
+                    }}
+                  />
+                ) : (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                )}
+
+              </div>
+
+              <span className="absolute left-5 top-5 rounded-lg border bd bg-[var(--bg)] px-4 py-2 text-sm font-semibold c-gold">
+                {project.index}
+              </span>
+
             </div>
 
+            <div className="flex flex-col justify-center p-7 sm:p-10">
+
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.18em]"
+                style={{color:theme === 'dark' ? '#39B8A0' : '#176B60'}}>
+                {project.field}
+              </p>
+
+              {i === 0 && (
+                <p className="c-gold mb-3 text-xs font-medium uppercase tracking-[.18em]">
+                  {lang === 'it' ? 'Progetto di tesi' : "Master's Thesis"}
+                </p>
+              )}
+
+              <h3 className="c-ink font-body text-[clamp(1.7rem,3vw,3rem)] font-semibold leading-tight tracking-[-.035em]">
+                {project.title}
+              </h3>
+
+              <p className="c-body mt-5 text-[16px] leading-relaxed">
+                {project.description}
+              </p>
+
+              <p className="c-soft mt-4 border-l bd-x pl-4 text-sm leading-relaxed">
+                {project.detail}
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                {project.tools.map(tool => (
+                  <span key={tool}
+                    className="c-soft rounded-md border bd px-3 py-1.5 text-xs">
+                    {tool}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProjectId(project.index)}
+                  className="geo-project-button inline-flex min-h-[48px] items-center gap-3 rounded-lg px-5 text-sm font-semibold"
+                >
+                  {t.ui.caseStudy}
+                  <IconArrow diagonal />
+                </button>
+
+                <a href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={project.title + ' GitHub'}
+                  className="btn-ghost grid h-12 w-12 place-items-center rounded-lg">
+                  <SocialIcon name="github" />
+                </a>
+
+                <a href={project.linkedinPost}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={project.title + ' LinkedIn'}
+                  className="btn-ghost grid h-12 w-12 place-items-center rounded-lg">
+                  <SocialIcon name="linkedin" />
+                </a>
+              </div>
+
+            </div>
+          </article>
+        </Reveal>
+      ))}
+
+    </div>
+
+    {/* Interactive project atlas */}
+    <div className="geo-atlas mt-16 rounded-2xl border bd bg-alt p-6 sm:p-10">
+
+      <div className="grid gap-10 lg:grid-cols-[.65fr_1.35fr]">
+
+        <div>
+          <p className="c-gold text-xs font-semibold uppercase tracking-[.2em]">
+            {lang === 'it' ? 'Atlante digitale' : 'Digital Atlas'}
+          </p>
+
+          <h3 className="font-body c-ink mt-4 text-3xl font-semibold tracking-tight">
+            {lang === 'it' ? 'Geografia dei progetti' : 'Geography of my work'}
+          </h3>
+
+          <p className="c-soft mt-4 text-sm leading-relaxed">
+            {lang === 'it'
+              ? 'Seleziona un progetto per esplorare la sua area di studio.'
+              : 'Select a project to explore its study area.'}
+          </p>
+
+          <div className="mt-8 grid gap-3">
+
+            {([
+              {id:'agrion', name:'Orchard WebGIS', place:'Manta, Cuneo'},
+              {id:'amatrice', name:'Amatrice InSAR', place:'Amatrice, Lazio'},
+              {id:'turin', name:'Turin–Po River', place:'Torino, Piemonte'}
+            ] as const).map(site => (
+
+              <button
+                key={site.id}
+                type="button"
+                aria-pressed={atlasSite === site.id}
+                onClick={() => setAtlasSite(site.id)}
+                className="geo-atlas-option flex items-center justify-between gap-4 rounded-xl border bd p-4 text-left transition"
+              >
+                <span>
+                  <span className="c-ink block text-sm font-semibold">
+                    {site.name}
+                  </span>
+                  <span className="c-soft mt-1 block text-xs">
+                    {site.place}
+                  </span>
+                </span>
+
+                <span className="c-gold">
+                  <IconArrow diagonal />
+                </span>
+              </button>
+
+            ))}
           </div>
-        </section>
+        </div>
+
+        <div className="min-w-0">
+          
+          <EarthExplorer
+            site={SITES.find(site => site.id === atlasSite)!}
+            sites={SITES}
+            lang={lang}
+          />
+
+          <button
+            type="button"
+            onClick={() => setShowAtlasMap(v => !v)}
+            aria-expanded={showAtlasMap}
+            className="btn-ghost mt-4 rounded-lg px-5 py-3 text-sm"
+          >
+            {showAtlasMap
+              ? (lang === 'it' ? 'Nascondi mappa' : 'Hide detailed map')
+              : (lang === 'it' ? 'Mostra mappa' : 'Explore detailed map')}
+          </button>
+
+          {showAtlasMap && (
+            <ProjectLocationMap
+              key={atlasSite}
+              siteId={atlasSite}
+              lang={lang}
+            />
+          )}
+
+
+          <a
+            href={'https://www.openstreetmap.org/?mlat=' +
+              SITES.find(site => site.id === atlasSite)!.lat +
+              '&mlon=' +
+              SITES.find(site => site.id === atlasSite)!.lng +
+              '#map=12/' +
+              SITES.find(site => site.id === atlasSite)!.lat +
+              '/' +
+              SITES.find(site => site.id === atlasSite)!.lng}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="c-soft hv-gold mt-4 inline-flex items-center gap-2 text-xs"
+          >
+            {lang === 'it' ? 'Apri in OpenStreetMap' : 'Open in OpenStreetMap'}
+            <IconArrow diagonal />
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
 
         {/* ---------------------------- EXPERIENCE ---------------------------- */}
         <section id="experience" className="bg-alt relative py-20 lg:py-28">
