@@ -156,7 +156,7 @@ const en: Copy = {
   ui: {
     skip: 'Skip to content',
     portfolio: 'Portfolio', credentialEducation: 'MSc · 2026', credentialFoundation: 'MSc · 2021', credentialFocus: 'BSc · 2007',
-    role: 'GIS & Geospatial Analyst',
+    role: 'GIS & Remote Sensing Analyst',
     sub1: 'Remote Sensing', sub2: 'Earth Observation', sub3: 'Environmental GIS',
     tagline: 'Evidence-driven maps. Practical geospatial insight.',
     heroText: 'I use GIS, satellite imagery, and LiDAR data to analyze environmental and territorial challenges. My work focuses on spatial data quality, remote sensing, and producing reliable maps that support practical decision-making.',
@@ -187,7 +187,7 @@ const en: Copy = {
     csClose: 'Close case study', csNote: 'Project overview',
     themeToLight: 'Switch to light theme', themeToDark: 'Switch to dark theme', langLabel: 'Language',
     formNote: 'Opens your email application to send the message.', menu: 'Toggle navigation', cmpBefore: 'Before', cmpAfter: 'After', cmpAria: 'Before and after comparison slider',
-    metaDesc: 'GIS & Geospatial Analyst specializing in remote sensing, Earth observation and environmental spatial analysis.',
+    metaDesc: 'GIS and Remote Sensing Analyst specializing in spatial analysis, Earth observation, WebGIS, LiDAR and environmental applications. Explore my projects, skills and CV.',
   },
   nav: ['Home', 'About', 'Education', 'Projects', 'Experience', 'Certificates', 'Skills', 'Contact'],
   chips: ['On-site', 'Hybrid', 'Remote', 'Relocation within Italy', 'International teams'],
@@ -629,7 +629,7 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = lang
     writeStore('mg-lang', lang)
-    const title = `Maryam Ghaderian — ${t.ui.role}`
+    const title = `Maryam Ghaderian | ${t.ui.role}`
     document.title = title
     setMeta('name', 'description', t.ui.metaDesc)
     setMeta('property', 'og:title', title)
@@ -655,7 +655,8 @@ function App() {
       '@context': 'https://schema.org',
       '@type': 'Person',
       name: 'Maryam Ghaderian',
-      jobTitle: 'GIS & Geospatial Analyst',
+      jobTitle: 'GIS & Remote Sensing Analyst',
+      url: 'https://maryamghaderian.com/',
       email: `mailto:${contact.email}`,
       sameAs: [contact.linkedin, contact.github],
       knowsAbout: ['GIS', 'Remote Sensing', 'Earth Observation', 'InSAR', 'LiDAR', 'WebGIS', 'Environmental spatial analysis'],
