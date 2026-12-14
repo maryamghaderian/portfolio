@@ -1,0 +1,161 @@
+
+#education.mg-edu-v3 {
+    padding: 95px 5% 110px;
+    width: 100%;
+}
+
+.mg-edu-v3 h2 {
+    text-align: center;
+    font-family: Sora, Inter, sans-serif;
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    margin: 0;
+}
+
+.mg-edu-divider {
+    width: 100px;
+    height: 2px;
+    background: #8FD3B6;
+    margin: 24px auto 50px;
+}
+
+.mg-edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.mg-edu-card {
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    min-height: 340px;
+    border: 1px solid #345249;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #20372F, #142720);
+    color: #F4F6F2;
+    transition: transform .35s ease, border-color .35s ease;
+}
+
+.mg-edu-card:hover {
+    transform: translateY(-7px);
+    border-color: #8FD3B6;
+}
+
+.mg-edu-icon {
+    width: 38px;
+    height: 38px;
+    color: #8FD3B6;
+    margin-bottom: 22px;
+}
+
+.mg-edu-year {
+    color: #8FD3B6;
+    font-family: Sora, sans-serif;
+    font-size: clamp(24px, 2.5vw, 36px);
+    font-weight: 600;
+    letter-spacing: -.025em;
+    white-space: nowrap;
+}
+
+.mg-edu-card-line {
+    height: 1px;
+    background: #345249;
+    margin: 24px 0;
+}
+
+.mg-edu-degree {
+    color: #A3C4B6;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+}
+
+.mg-edu-card h3 {
+    color: #F4F6F2;
+    font-family: Sora, Inter, sans-serif;
+    font-size: clamp(21px, 1.7vw, 27px);
+    font-weight: 650;
+    line-height: 1.35;
+    margin: 0 0 16px;
+}
+
+.mg-edu-university {
+    color: #CBDAD3;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0 0 24px;
+}
+
+.mg-edu-location {
+    color: #A3C4B6;
+    font-size: 13px;
+    margin: auto 0 0;
+}
+
+@media (max-width: 900px) {
+    .mg-edu-grid {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+    }
+
+    .mg-edu-card {
+        min-height: 280px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mg-edu-card {
+        transition: none;
+    }
+
+    .mg-edu-card:hover {
+        transform: none;
+    }
+}
+
+
+#education.mg-edu-v3 {
+    background: #20372F;
+}
+
+
+#education.mg-edu-v3 {
+    background: #192D26;
+}
+
+
+#education.mg-edu-v3 {
+    background: #14251F;
+}
+
+#education .mg-edu-card {
+    background: linear-gradient(
+        145deg,
+        #233C33,
+        #1D332B
+    );
+    border: 1px solid #47675B;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+#education .mg-edu-card:hover {
+    background: linear-gradient(
+        145deg,
+        #29463B,
+        #20392F
+    );
+    border-color: #8FD3B6;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+
+.mg-edu-divider {
+    width: 160px;
+}
+
