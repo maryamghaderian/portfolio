@@ -1,3 +1,11 @@
+import './education-v3.css';
+import './hero-final.css'
+import ProjectLabHub from './ProjectLabHub'
+import CartographyGallery from './CartographyGallery'
+import SkillsConstellation from './SkillsConstellation'
+import SatelliteStudio from './SatelliteStudio'
+import WorkflowExplorer from './WorkflowExplorer'
+import EarthExplorer from './EarthExplorer'
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent as RMouseEvent, type ReactNode } from 'react'
 
 /* ==================================================================== */
@@ -10,7 +18,7 @@ import { useEffect, useRef, useState, type FormEvent, type MouseEvent as RMouseE
  * sent to the destination inbox. A test submission before activation is NOT delivered.
  * Keep the endpoint constant in source; FormSubmit will handle delivery after activation.
  */
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/maryam.ghaderian.work@gmail.com'
+const FORM_ENDPOINT = 'https://formspree.io/f/mzegrywj'
 
 // Vite public assets must use the configured deployment base path.
 // Works in development and when hosted at /portfolio/ on GitHub Pages.
@@ -30,7 +38,7 @@ const contact = {
   github: 'https://github.com/maryamghaderian',
 }
 
-const navHrefs = ['#home', '#projects', '#experience', '#certificates', '#skills', '#about', '#contact']
+const navHrefs = ['#home', '#about', '#education', '#projects', '#experience', '#certificates', '#skills', '#contact']
 
 type CompareImages = { before: string; after: string }
 
@@ -169,7 +177,7 @@ const en: Copy = {
     availTitle: 'Availability', availRoles: 'GIS, Remote Sensing and Geospatial Analysis roles',
     contactEyebrow: 'Get in touch', contactTitle: 'Contact Me',
     email: 'Email',
-    phName: 'Full Name', phEmail: 'Email Address', phSubject: 'Subject / Opportunity', phMessage: 'Your Message',
+    phName: 'Full Name', phEmail: 'Email Address', phSubject: 'Subject', phMessage: 'Your Message',
     aName: 'Full name', aEmail: 'Email address', aSubject: 'Subject', aMessage: 'Message',
     send: 'Send Message', sending: 'Sending…',
     sent: 'Thank you — your message has been sent.',
@@ -181,7 +189,7 @@ const en: Copy = {
     formNote: 'Opens your email application to send the message.', menu: 'Toggle navigation', cmpBefore: 'Before', cmpAfter: 'After', cmpAria: 'Before and after comparison slider',
     metaDesc: 'GIS & Geospatial Analyst specializing in remote sensing, Earth observation and environmental spatial analysis.',
   },
-  nav: ['Home', 'Projects', 'Experience', 'Certificates', 'Skills', 'About', 'Contact'],
+  nav: ['Home', 'About', 'Education', 'Projects', 'Experience', 'Certificates', 'Skills', 'Contact'],
   chips: ['On-site', 'Hybrid', 'Remote', 'Relocation within Italy', 'International teams'],
   projects: {
     '01': {
@@ -230,7 +238,7 @@ const en: Copy = {
     { number: '01', title: 'GIS & Spatial Analysis', label: 'Core expertise', summary: 'Spatial data processing, analysis and thematic mapping for environmental and territorial applications.', tools: ['QGIS', 'ArcGIS Pro', 'Spatial data processing', 'Thematic cartography', 'Coordinate systems & projections', 'Spatial data harmonization'] },
     { number: '02', title: 'Remote Sensing & EO', label: 'Core expertise', summary: 'Processing and interpretation of optical and radar imagery for environmental monitoring and spatial analysis.', tools: ['Sentinel-1 / Sentinel-2', 'ESA SNAP', 'SNAPHU', 'SAR / InSAR workflows', 'NDVI / NDWI', 'Raster analysis'] },
     { number: '03', title: 'Spatial Data Management', label: 'Technical workflow', summary: 'Geospatial data organization, validation and harmonization for reliable analysis and publication.', tools: ['PostgreSQL / PostGIS', 'Python-assisted GIS workflows', 'GeoPandas', 'Rasterio / GDAL', 'Vector & raster QA/QC', 'Spatial database preparation'] },
-    { number: '04', title: 'Geomatics & LiDAR', label: 'Applied project experience', summary: 'Field-survey and LiDAR data processing for mapping and spatial assessment.', tools: ['LiDAR point clouds', 'CloudCompare', 'GNSS / RTK', 'UAV-based surveying', 'Point-cloud processing', 'Field geospatial data'] },
+    { number: '04', title: 'Geomatics & LiDAR', label: 'Applied project experience', summary: 'Field-survey and LiDAR data processing for mapping and spatial assessment.', tools: ['LiDAR point clouds', 'CloudCompare', 'GNSS / RTK', 'UAV-based surveying', 'Point-cloud processing', 'Field geospatial data', 'Agisoft Metashape', 'Photogrammetric processing'] },
     { number: '05', title: 'Environmental GIS', label: 'Domain expertise', summary: 'Spatial analysis for watershed management, environmental monitoring and territorial planning.', tools: ['Watershed analysis', 'Land use / land cover', 'Territorial assessment', 'Environmental monitoring', 'Water resources GIS', 'Decision-support maps'] },
     { number: '06', title: 'WebGIS & Publication', label: 'Supporting capability', summary: 'Web mapping and publication of GIS outputs, including local read-only prototypes.', tools: ['GeoServer', 'WMS / WFS', 'Leaflet', 'TypeScript / Vite', 'Docker / Nginx', 'QGIS2Web'] },
   ],
@@ -309,7 +317,7 @@ const it: Copy = {
     formNote: 'Apre la tua app email per inviare il messaggio.', menu: 'Apri/chiudi menu', cmpBefore: 'Prima', cmpAfter: 'Dopo', cmpAria: 'Cursore di confronto prima e dopo',
     metaDesc: 'GIS e Geospatial Analyst specializzata in telerilevamento, osservazione della Terra e analisi spaziale ambientale.',
   },
-  nav: ['Home', 'Progetti', 'Esperienza', 'Certificati', 'Competenze', 'Chi sono', 'Contatti'],
+  nav: ['Home', 'Chi sono', 'Formazione', 'Progetti', 'Esperienza', 'Certificati', 'Competenze', 'Contatti'],
   chips: ['In sede', 'Ibrido', 'Da remoto', 'Trasferimento in Italia', 'Team internazionali'],
   projects: {
     '01': {
@@ -353,13 +361,12 @@ experience: [
     highlight: '10 sottobacini · 6.755 ha',
     description: "Ho contribuito alla valutazione spaziale di un bacino idrografico di 6.755 ettari suddiviso in dieci sottobacini. Ho preparato e interpretato dataset GIS e mappe tematiche per descrivere il territorio e supportare valutazioni del bacino, relazioni tecniche e pianificazione."
   },
-],tematiche ed elaborati di analisi spaziale a supporto delle valutazioni tecniche e della documentazione di progetto." },
-  ],
+],
   skills: [
     { number: '01', title: 'GIS e analisi spaziale', label: 'Competenza chiave', summary: 'Elaborazione e analisi dei dati spaziali e cartografia tematica per applicazioni ambientali e territoriali.', tools: ['QGIS', 'ArcGIS Pro', 'Elaborazione di dati spaziali', 'Cartografia tematica', 'Sistemi di coordinate e proiezioni', 'Armonizzazione dei dati spaziali'] },
     { number: '02', title: 'Telerilevamento e EO', label: 'Competenza chiave', summary: "Elaborazione e interpretazione di immagini ottiche e radar per il monitoraggio ambientale e l'analisi spaziale.", tools: ['Sentinel-1 / Sentinel-2', 'ESA SNAP', 'SNAPHU', 'Flussi di lavoro SAR / InSAR', 'NDVI / NDWI', 'Analisi raster'] },
     { number: '03', title: 'Gestione dei dati spaziali', label: 'Flusso di lavoro tecnico', summary: "Organizzazione, validazione e armonizzazione di dati geospaziali per analisi e pubblicazione affidabili.", tools: ['PostgreSQL / PostGIS', 'Flussi GIS con Python', 'GeoPandas', 'Rasterio / GDAL', 'QA/QC di vettori e raster', 'Preparazione di database spaziali'] },
-    { number: '04', title: 'Geomatica e LiDAR', label: 'Esperienza applicata ai progetti', summary: 'Elaborazione di rilievi sul campo e dati LiDAR per cartografia e valutazioni spaziali.', tools: ['Nuvole di punti LiDAR', 'CloudCompare', 'GNSS / RTK', 'Rilievi con UAV', 'Elaborazione di nuvole di punti', 'Dati geospaziali di campo'] },
+    { number: '04', title: 'Geomatica e LiDAR', label: 'Esperienza applicata ai progetti', summary: 'Elaborazione di rilievi sul campo e dati LiDAR per cartografia e valutazioni spaziali.', tools: ['Nuvole di punti LiDAR', 'CloudCompare', 'GNSS / RTK', 'Rilievi con UAV', 'Elaborazione di nuvole di punti', 'Dati geospaziali di campo', 'Agisoft Metashape', 'Photogrammetric processing'] },
     { number: '05', title: 'GIS ambientale', label: 'Competenza di dominio', summary: 'Analisi spaziale per la gestione dei bacini, il monitoraggio ambientale e la pianificazione territoriale.', tools: ['Analisi di bacino', 'Uso / copertura del suolo', 'Valutazione territoriale', 'Monitoraggio ambientale', 'GIS per le risorse idriche', 'Mappe di supporto alle decisioni'] },
     { number: '06', title: 'WebGIS e pubblicazione', label: 'Competenza di supporto', summary: 'Pubblicazione di risultati GIS su mappe web e prototipi locali in sola lettura.', tools: ['GeoServer', 'WMS / WFS', 'Leaflet', 'TypeScript / Vite', 'Docker / Nginx', 'QGIS2Web'] },
   ],
@@ -548,10 +555,13 @@ function ProjectLocationMap({ siteId, lang }: { siteId: 'agrion' | 'amatrice' | 
       if (stopped || !mapElement.current) return
       map = L.map(mapElement.current, { scrollWheelZoom: false, zoomControl: true, dragging: true })
         .setView([site.lat, site.lng], site.zoom)
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
-      }).addTo(map)
+      
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  referrerPolicy: 'strict-origin-when-cross-origin',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
+}).addTo(map)
+
       L.circleMarker([site.lat, site.lng], {
         radius: 9, color: '#d6b87a', weight: 2, fillColor: '#d6b87a', fillOpacity: .65,
       }).addTo(map)
@@ -583,7 +593,7 @@ function App() {
     if (saved === 'en' || saved === 'it') return saved
     return typeof navigator !== 'undefined' && navigator.language?.toLowerCase().startsWith('it') ? 'it' : 'en'
   })
-  const [theme, setTheme] = useState<Theme>(() => (readStore('mg-theme') === 'light' ? 'light' : 'dark'))
+  const [theme, setTheme] = useState<Theme>(() => (readStore('mg-theme') === 'dark' ? 'dark' : 'light'))
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState(() => window.location.hash || '#home')
   const [scrolled, setScrolled] = useState(false)
@@ -592,6 +602,8 @@ function App() {
   const [selectedAlbumId, setSelectedAlbumId] = useState<string | null>(null)
   const [selectedCertificateIndex, setSelectedCertificateIndex] = useState(0)
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null)
+  const [atlasSite, setAtlasSite] = useState<'agrion' | 'amatrice' | 'turin'>('agrion')
+  const [showAtlasMap, setShowAtlasMap] = useState(false)
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'sent' | 'activation' | 'timeout' | 'error'>('idle')
 
   const t = COPY[lang]
@@ -652,32 +664,117 @@ function App() {
     return () => { ld.remove() }
   }, [])
 
-  /* ---- scroll tracking ---- */
-  useEffect(() => {
-    const update = () => {
-      const sections = navHrefs
-        .map(h => document.getElementById(h.slice(1)))
-        .filter((el): el is HTMLElement => el !== null)
-      const position = window.scrollY + 160
-      let current = '#home'
-      for (const section of sections) {
-        if (section.offsetTop <= position) current = `#${section.id}`
-      }
-      setActiveSection(current)
-      setScrolled(window.scrollY > 30)
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      setProgress(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0)
+  
+/* ---- scroll tracking ---- */
+useEffect(() => {
+    let lockedSection: string | null = null
+
+    const getSections = () => {
+        const links = Array.from(
+            document.querySelectorAll<HTMLAnchorElement>(
+                'nav[aria-label="Main navigation"] a[href^="#"]'
+            )
+        )
+
+        const hrefs = links.length
+            ? links.map(link => link.hash)
+            : [...navHrefs, '#education']
+
+        return hrefs
+            .map(h => document.getElementById(h.slice(1)))
+            .filter((el): el is HTMLElement => el !== null)
+            .sort((a, b) =>
+                a.getBoundingClientRect().top -
+                b.getBoundingClientRect().top
+            )
     }
-    update()
+
+    const update = () => {
+        if (lockedSection) {
+            setActiveSection(lockedSection)
+        } else {
+            let current = '#home'
+
+            for (const section of getSections()) {
+                if (section.getBoundingClientRect().top <= 160) {
+                    current = '#' + section.id
+                }
+            }
+
+            if (
+                window.scrollY + window.innerHeight >=
+                document.documentElement.scrollHeight - 5
+            ) {
+                current = '#contact'
+            }
+
+            setActiveSection(current)
+        }
+
+        setScrolled(window.scrollY > 30)
+
+        const max =
+            document.documentElement.scrollHeight -
+            window.innerHeight
+
+        setProgress(max > 0
+            ? Math.min(100, window.scrollY / max * 100)
+            : 0)
+    }
+
+    const selectSection = (event: MouseEvent) => {
+        const target = event.target as Element
+        const link = target.closest<HTMLAnchorElement>(
+            'a[href^="#"]'
+        )
+
+        if (!link || !getSections().some(
+            section => '#' + section.id === link.hash
+        )) return
+
+        lockedSection = link.hash
+        setActiveSection(link.hash)
+    }
+
+    const unlock = () => {
+        lockedSection = null
+    }
+
+    const unlockKeyboard = (event: KeyboardEvent) => {
+        if (['ArrowDown', 'ArrowUp', 'PageDown',
+             'PageUp', 'Home', 'End', ' '].includes(event.key)) {
+            unlock()
+        }
+    }
+
+    const unlockScrollbar = (event: PointerEvent) => {
+        if (event.target === document.documentElement) {
+            unlock()
+        }
+    }
+
+    document.addEventListener('click', selectSection, true)
     window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
-    return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
-  }, [])
+    window.addEventListener('wheel', unlock, { passive: true })
+    window.addEventListener('touchstart', unlock, { passive: true })
+    window.addEventListener('keydown', unlockKeyboard)
+    window.addEventListener('pointerdown', unlockScrollbar)
 
-  /* ---- scroll lock + keyboard for overlays ---- */
+    update()
+
+    return () => {
+        document.removeEventListener('click', selectSection, true)
+        window.removeEventListener('scroll', update)
+        window.removeEventListener('resize', update)
+        window.removeEventListener('wheel', unlock)
+        window.removeEventListener('touchstart', unlock)
+        window.removeEventListener('keydown', unlockKeyboard)
+        window.removeEventListener('pointerdown', unlockScrollbar)
+    }
+}, [])
+
+/* ---- scroll lock + keyboard for overlays ---- */
   useEffect(() => {
     document.body.style.overflow = menuOpen || selectedAlbumId || selectedProjectId ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
@@ -716,35 +813,30 @@ function App() {
 
     setFormStatus('sending')
     const controller = new AbortController()
-    const timeout = window.setTimeout(() => controller.abort(), 15000)
+    const timeout = window.setTimeout(() => controller.abort(), 30000)
     try {
       const res = await fetch(FORM_ENDPOINT, {
-        signal: controller.signal,
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          name,
-          email,
-          _replyto: email,
-          _subject: `Portfolio contact: ${subject}`,
-          subject,
-          message,
-          _honey: '',
-          _template: 'table',
-        }),
-      })
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      const result: { success?: boolean | string; message?: string } = await res.json()
-      // FormSubmit can return HTTP 200 and the STRING "false" on failure.
-      const success = result.success === true || result.success === 'true'
-      if (success) {
+          signal: controller.signal,
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            subject,
+            message
+          })
+        })
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`)
+        }
+
         setFormStatus('sent')
         form.reset()
-      } else if (/activat|confirm/i.test(String(result.message || ''))) {
-        setFormStatus('activation')
-      } else {
-        setFormStatus('error')
-      }
+
     } catch (error) {
       setFormStatus(error instanceof DOMException && error.name === 'AbortError' ? 'timeout' : 'error')
     } finally {
@@ -758,7 +850,7 @@ function App() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-page font-body c-body">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
 
         :root {
           --bg:#050b09; --bg-alt:#07120e; --panel:#0b1d17;
@@ -903,7 +995,265 @@ function App() {
           .char,.line-in{opacity:1;transform:none;animation:none}
           .marquee-track,.floaty,.spin-slow,.spin-rev,.gold-text,.hero-name-effect{animation:none;filter:none;transform:none}
         }
-      `}</style>
+      
+        /* Custom geospatial navigation */
+
+        .geo-navbar {
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border-bottom: 1px solid var(--line-s);
+          box-shadow: 0 8px 32px rgba(0,0,0,.06);
+        }
+
+        .geo-brand-icon {
+          transition: transform .6s ease;
+        }
+
+        .geo-brand:hover .geo-brand-icon {
+          transform: rotate(-12deg) scale(1.05);
+        }
+
+        .geo-nav-link {
+          font-size: 12px;
+          font-weight: 500;
+          letter-spacing: .06em;
+          text-transform: none;
+          padding: 10px 5px;
+        }
+
+        .geo-nav-link:hover,
+        .geo-nav-link[aria-current='location'] {
+          color: var(--accent,#39B8A0);
+        }
+
+        .geo-nav-link > span {
+          background: var(--accent,#39B8A0);
+          height: 2px;
+        }
+
+        :root[data-theme='light'] .geo-nav-link:hover,
+        :root[data-theme='light'] .geo-nav-link[aria-current='location'] {
+          color: #176B60;
+        }
+
+        :root[data-theme='light'] .geo-nav-link > span {
+          background: #176B60;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .geo-brand-icon {
+            transition: none;
+          }
+
+          .geo-brand:hover .geo-brand-icon {
+            transform: none;
+          }
+        }
+
+
+        .geo-project-card {
+          transition: border-color .3s ease,
+                      box-shadow .3s ease,
+                      transform .3s ease;
+        }
+
+        .geo-project-card:hover {
+          transform: translateY(-4px);
+          border-color: var(--accent,#39B8A0);
+          box-shadow: 0 24px 60px -30px rgba(0,0,0,.4);
+        }
+
+        .geo-project-button {
+          background: #39B8A0;
+          color: #0B1422;
+          transition: filter .2s ease;
+        }
+
+        :root[data-theme='light'] .geo-project-button {
+          background: #176B60;
+          color: white;
+        }
+
+        .geo-project-button:hover {
+          filter: brightness(1.08);
+        }
+
+        .geo-atlas-option:hover,
+        .geo-atlas-option[aria-pressed='true'] {
+          border-color: var(--accent,#39B8A0);
+          background: var(--panel);
+        }
+
+        .geo-atlas [role='region'] {
+          height: 350px;
+        }
+
+        .geo-project-button:focus-visible,
+        .geo-atlas-option:focus-visible {
+          outline: 2px solid var(--gold);
+          outline-offset: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .geo-project-card,
+          .geo-project-card img {
+            transition: none;
+          }
+          .geo-project-card:hover,
+          .geo-project-card:hover img {
+            transform: none;
+          }
+        }
+
+        /* MG editorial system: quiet, readable, personal. */
+        :root {
+          --bg:#111c24; --bg-alt:#16232b; --panel:#1b2b34;
+          --ink:#f4f4ef; --body:#d4dcd9; --soft:#b0c0bb; --mute:#a3b2b0;
+          --gold:#a9d8c8; --gold-hi:#d2ede1; --on-gold:#10242a; --accent:#9ad5c3;
+          --g1:#96cbb9; --g2:#c8eadc; --g3:#96cbb9;
+          --line:rgba(193,215,208,.20); --line-s:rgba(193,215,208,.12); --line-x:rgba(193,215,208,.45);
+          --hdr:rgba(17,28,36,.97); --overlay:rgba(10,18,24,.9); --grain:0;
+        }
+        :root[data-theme='light'] {
+          --bg:#fafaf7; --bg-alt:#f0f2ed; --panel:#ffffff;
+          --ink:#172823; --body:#394b44; --soft:#52665e; --mute:#52665e;
+          --gold:#236b58; --gold-hi:#195845; --on-gold:#ffffff; --accent:#236b58;
+          --g1:#236b58; --g2:#236b58; --g3:#236b58;
+          --line:rgba(23,40,35,.18); --line-s:rgba(23,40,35,.10); --line-x:rgba(23,40,35,.35);
+          --hdr:rgba(250,250,247,.97); --overlay:rgba(14,26,23,.78); --grain:0;
+        }
+        html {scroll-padding-top:84px}
+        .font-display {font-family:'Inter',ui-sans-serif,system-ui,sans-serif}
+        .mg-editorial-nav {background:var(--hdr);box-shadow:none;border-bottom:1px solid var(--line-s);backdrop-filter:blur(16px)}
+        .mg-editorial-nav>div {max-width:1440px;height:76px}
+        .mg-wordmark {font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:700;letter-spacing:-.075em;line-height:1;color:var(--ink);white-space:nowrap}
+        .mg-wordmark span {color:var(--accent)}
+        .mg-editorial-nav nav a {text-transform:none;font-size:14px;letter-spacing:0;font-weight:500}
+        .mg-editorial-nav a:focus-visible,.mg-editorial-home a:focus-visible,.mg-editorial-work button:focus-visible,.mg-qualification-links a:focus-visible {outline:2px solid currentColor;outline-offset:5px}
+        #home.mg-editorial-home, :root[data-theme='light'] #home.mg-editorial-home {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 12% 100%,#28544f 0%,transparent 55%),linear-gradient(120deg,#13262d,#0c1c26 78%);color:#f5f5ee;padding:122px max(5vw,24px) 25px;min-height:min(940px,100svh);display:flex;flex-direction:column;justify-content:center}
+        .mg-hero-inner {width:100%;max-width:1350px;margin:auto;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,6.2vw,100px);align-items:center}
+        .mg-portrait {position:relative;min-width:0;max-width:490px;width:100%;margin-inline:auto}
+        .mg-portrait img,.mg-portrait-fallback {width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;display:block;background:#dfe4df;border-radius:2px}
+        .mg-portrait-fallback {display:grid;place-items:center;color:#193e37;font-size:5rem;font-weight:700}
+        .mg-portrait-caption {display:flex;justify-content:space-between;gap:12px;padding-top:14px;color:#c0d0ca;font-size:10px;letter-spacing:.11em;text-transform:uppercase}
+        .mg-hero-copy {min-width:0;padding:16px 0}
+        .mg-kicker {display:flex;align-items:center;gap:10px;color:#a9d8c8;font-size:12px;text-transform:uppercase;letter-spacing:.15em;font-weight:600;line-height:1.6;margin:0 0 25px}
+        .mg-kicker span {height:7px;width:7px;flex-shrink:0;background:#a9d8c8;border-radius:50%}
+        .mg-name {font-size:clamp(2.6rem,6.3vw,7.2rem);font-weight:650;line-height:.96;letter-spacing:-.072em;margin:0;color:#f5f5ee}
+        .mg-name>span {display:block;white-space:nowrap}
+        .mg-name-dot {color:#9ed6c4}
+        .mg-role {font-size:clamp(1.15rem,2vw,1.8rem);font-weight:550;margin:30px 0 0;color:#f5f5ee}
+        .mg-hero-message {font-size:clamp(1rem,1.6vw,1.3rem);line-height:1.6;color:#c0d0ca;max-width:540px;margin:12px 0 0}
+        .mg-hero-actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+        .mg-primary,.mg-secondary {display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:50px;padding:12px 20px;font-size:14px;font-weight:600;border:1px solid #a9d8c8;border-radius:3px;transition:background .2s,color .2s}
+        .mg-primary {background:#a9d8c8;color:#142b2b}.mg-primary:hover {background:#d2ede1}
+        .mg-secondary {color:#e2eee8;border-color:#78948e}.mg-secondary:hover {background:#294b4b}
+        .mg-hero-social {display:flex;gap:18px;margin-top:24px;color:#c0d0ca}.mg-hero-social a {padding:5px}.mg-hero-social a:hover {color:#fff}
+        .mg-hero-bottom {width:100%;max-width:1350px;margin:32px auto 0;border-top:1px solid rgba(220,240,230,.18);padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;color:#b8cec7;font-size:10px;letter-spacing:.1em;line-height:1.5}
+        .mg-hero-bottom a {padding:8px;color:#e3f2ea}
+        .mg-editorial-work {padding:clamp(64px,8vw,120px) max(5vw,24px)}
+        .mg-work-inner {max-width:1350px;margin:auto}
+        .mg-section-label {color:var(--accent);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;line-height:1.6}
+        .mg-work-heading {display:grid;grid-template-columns:1.5fr 1fr;align-items:end;gap:30px;margin-bottom:44px}
+        .mg-work-heading h2 {font-size:clamp(2.4rem,5vw,5rem);color:var(--ink);font-weight:600;letter-spacing:-.06em;line-height:1.05;margin:12px 0 0}
+        .mg-work-heading>p {font-size:16px;line-height:1.7;color:var(--soft);max-width:440px}
+        .mg-work-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px}
+        .mg-work-item {min-width:0;display:grid;align-content:start;gap:20px}
+        .mg-work-featured {grid-column:1/-1;grid-template-columns:1.4fr 1fr;align-items:center;gap:clamp(28px,5vw,76px);border-bottom:1px solid var(--line);padding-bottom:40px}
+        .mg-work-image {display:block;overflow:hidden;background:var(--bg-alt);aspect-ratio:16/10;width:100%;cursor:pointer;padding:12px;border:0;border-radius:2px}
+        .mg-work-image img {width:100%;height:100%;object-fit:contain;transition:transform .35s ease;display:block}
+        .mg-work-image:hover img {transform:scale(1.025)}
+        .mg-work-caption h3 {font-size:clamp(1.6rem,2.7vw,2.9rem);color:var(--ink);letter-spacing:-.045em;line-height:1.12;font-weight:600;margin:10px 0}
+        .mg-work-description {color:var(--soft);font-size:15px;line-height:1.65;max-width:520px;margin:0 0 17px}
+        .mg-text-link {display:inline-flex;align-items:center;gap:12px;color:var(--accent);font-size:14px;font-weight:600;background:none;border:0;border-bottom:1px solid var(--accent);padding:5px 0;cursor:pointer}
+        #project-lab {margin-top:58px;padding:25px 0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+        #project-lab>h3, #project-lab>div:first-child>h3 {color:var(--ink);font-size:1.65rem;letter-spacing:-.04em;font-weight:600;margin:8px 0}
+        #project-lab>p {color:var(--soft);font-size:14px;line-height:1.6}
+        #project-lab .mg-section-label {color:var(--accent)}
+        .mg-lab-tabs {display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+        .mg-lab-tabs button {padding:9px 13px;border:1px solid var(--line-x);border-radius:3px;font-size:13px;color:var(--ink);cursor:pointer}
+        .mg-lab-tabs button[aria-expanded=true] {background:var(--accent);color:var(--on-gold)}
+        .mg-lab-content {margin-top:20px}
+        .mg-lab-content>#geospatial-lab,.mg-lab-content>#lidar-lab,.mg-lab-content>#satellite-studio,.mg-lab-content>#cartography {margin:0;padding:0;max-width:none}
+        .mg-lab-content>#cartography>div:first-child {padding:0}
+        .mg-qualification-links {max-width:1350px;margin:24px auto 0;padding:0 24px;display:flex;flex-wrap:wrap;gap:22px}
+        .mg-qualification-links a {display:inline-flex;gap:8px;align-items:center;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+        @media(max-width:900px){
+          #home.mg-editorial-home, :root[data-theme='light'] #home.mg-editorial-home {min-height:0;padding-top:110px}
+          .mg-hero-inner {grid-template-columns:1fr;gap:28px;max-width:660px}
+          .mg-hero-copy {grid-row:1;padding:0}.mg-name {font-size:clamp(2.8rem,10vw,6.2rem)}
+          .mg-portrait {max-width:380px;margin-inline:0}.mg-hero-bottom{max-width:660px}
+          .mg-work-heading {grid-template-columns:1fr;gap:15px}
+          .mg-work-featured {grid-template-columns:1fr;gap:18px}
+        }
+        @media(max-width:540px){
+          .mg-name {font-size:clamp(2.15rem,9.3vw,3.8rem);letter-spacing:-.06em}
+          .mg-work-grid {grid-template-columns:1fr;gap:34px}
+          .mg-hero-bottom {font-size:9px}.mg-portrait-caption{font-size:9px}
+          .mg-primary,.mg-secondary{font-size:13px;padding:10px 14px}
+          .mg-editorial-nav>div{padding-inline:16px;gap:8px}
+        }
+        @media(prefers-reduced-motion:reduce){.mg-work-image img,.mg-primary,.mg-secondary{transition:none}.mg-work-image:hover img{transform:none}}
+
+        /* Signature v3 — editorial cover, restrained color, no dashboard chrome. */
+        :root {
+          --bg:#14221f;--bg-alt:#1b2b26;--panel:#21332d;--ink:#f2f1e8;--body:#d4ded4;--soft:#b8c8bc;--mute:#a9bdb0;
+          --gold:#c9e69c;--gold-hi:#e2f5c5;--on-gold:#182c22;--accent:#c9e69c;
+          --g1:#c9e69c;--g2:#dceebd;--g3:#c9e69c;--line:rgba(222,239,222,.2);--line-s:rgba(222,239,222,.11);--line-x:rgba(222,239,222,.4);--hdr:rgba(20,34,31,.97);--grain:0;
+        }
+        :root[data-theme='light'] {
+          --bg:#f4f2e9;--bg-alt:#e8ebe1;--panel:#faf9f2;--ink:#172a22;--body:#334a3e;--soft:#52665a;--mute:#52665a;
+          --gold:#2d6549;--gold-hi:#1f5138;--on-gold:#fff;--accent:#2d6549;--g1:#2d6549;--g2:#2d6549;--g3:#2d6549;
+          --line:rgba(23,42,34,.21);--line-s:rgba(23,42,34,.12);--line-x:rgba(23,42,34,.42);--hdr:rgba(244,242,233,.97);--grain:0;
+        }
+        .mg-editorial-nav>div{max-width:1700px;padding-inline:clamp(20px,4vw,70px)}
+        .mg-wordmark{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;letter-spacing:-.08em;font-size:2rem}
+        .mg-editorial-nav nav a{font-size:15px;letter-spacing:0}
+        #home.mg-cover,:root[data-theme='light'] #home.mg-cover{--cover-paper:#f1efe4;--cover-ink:#172a22;--cover-muted:#43594b;background:var(--cover-paper);color:var(--cover-ink);padding:clamp(110px,10vh,150px) clamp(22px,5vw,86px) 25px;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+        .mg-cover-grid{max-width:1600px;margin:auto;width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(22px,4vw,75px);align-items:center}
+        .mg-cover-copy{min-width:0;padding:24px 0 34px}
+        .mg-cover-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #87978a;padding-top:14px;font-size:11px;font-weight:650;letter-spacing:.13em;color:#43594b}
+        .mg-cover-coordinate{font-variant-numeric:tabular-nums;letter-spacing:.03em}
+        .mg-cover-name{font-family:Arial,Helvetica,sans-serif;font-size:clamp(3.2rem,8.6vw,9rem);line-height:.89;letter-spacing:-.088em;font-weight:750;margin:clamp(32px,5vw,80px) 0 0;color:#172a22}
+        .mg-cover-name>span,.mg-cover-name>em{display:block;white-space:nowrap}
+        .mg-cover-name>em{font-family:Georgia,'Times New Roman',serif;font-size:.94em;letter-spacing:-.072em;font-weight:400;font-style:italic;line-height:1.04}
+        .mg-cover-name em span{color:#4b815b}
+        .mg-cover-role{font-size:clamp(1.05rem,2.1vw,1.8rem);font-weight:600;margin:clamp(22px,3vw,42px) 0 0;letter-spacing:-.025em}
+        .mg-cover-intro{font-size:clamp(1rem,1.6vw,1.25rem);max-width:490px;line-height:1.6;color:var(--cover-muted);margin:10px 0 0}
+        .mg-cover-actions{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:30px}
+        .mg-cover-cta,.mg-cover-cv{display:inline-flex;align-items:center;justify-content:center;gap:18px;font-size:14px;font-weight:650;min-height:50px}
+        .mg-cover-cta{padding:12px 23px;background:#1e422f;color:#fff;border-radius:999px;transition:background .2s ease}.mg-cover-cta:hover{background:#356247}
+        .mg-cover-cv{color:#213e2f;border-bottom:1px solid #87978a;min-height:44px}.mg-cover-cv:hover{border-color:#213e2f}
+        .mg-cover-figure{margin:0;min-width:0;position:relative;max-width:520px;justify-self:end;width:100%}
+        .mg-cover-photo{position:relative;background:#d9e3ce;overflow:hidden;aspect-ratio:4/5.15;border-radius:48% 48% 2px 2px / 34% 34% 2px 2px;border:1px solid #d5d9cd}
+        .mg-cover-photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+        .mg-cover-fallback{height:100%;display:grid;place-items:center;font-size:6rem;color:#31543d;font-family:Georgia,serif}
+        .mg-cover-figure figcaption{display:flex;justify-content:space-between;padding-top:13px;font-size:10px;color:#43594b;letter-spacing:.12em;text-transform:uppercase}
+        .mg-cover-footer{max-width:1600px;width:100%;margin:clamp(28px,5vh,65px) auto 0;border-top:1px solid #aeb8a9;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:17px;font-size:10px;letter-spacing:.1em;color:#43594b}
+        .mg-cover-fields,.mg-cover-social{display:flex;align-items:center;gap:15px}.mg-cover-fields i{width:3px;height:3px;background:#62816b;border-radius:50%}.mg-cover-social a{padding:7px}.mg-cover-scroll{display:grid;place-items:center;width:45px;height:45px;border:1px solid #87978a;border-radius:50%;color:#213e2f}.mg-cover-scroll:hover{background:#dce4d5}
+        .mg-cover a:focus-visible,.mg-skill-list summary:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+        .mg-editorial-work{background:var(--bg);padding:clamp(60px,7vw,105px) clamp(22px,5vw,86px)}.mg-work-inner,.mg-section-shell{max-width:1600px;margin-inline:auto}
+        .mg-work-heading h2,.mg-editorial-section-head h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2.6rem,6vw,6rem);letter-spacing:-.055em;line-height:1.04;color:var(--ink)}
+        .mg-work-heading{border-top:1px solid var(--line);padding-top:24px;margin-bottom:clamp(30px,5vw,70px)}
+        .mg-work-grid{gap:clamp(30px,5vw,72px) clamp(22px,4vw,60px)}.mg-work-featured{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(25px,5vw,75px);padding-bottom:clamp(35px,5vw,70px)}
+        .mg-work-image{padding:0;background:var(--bg-alt);border-radius:0;aspect-ratio:16/10}.mg-work-image img{object-fit:contain}.mg-work-featured .mg-work-image{aspect-ratio:16/11}
+        .mg-work-caption h3{font-weight:550;letter-spacing:-.04em}.mg-text-link{font-size:15px;padding-bottom:7px}.mg-work-item:not(.mg-work-featured) .mg-work-caption{border-bottom:1px solid var(--line);padding-bottom:20px}
+        #project-lab{margin-top:42px;padding:24px 0}.mg-lab-tabs button,#project-lab button[aria-controls='mg-lab-panel']{border-radius:999px}
+        .mg-career-editorial,.mg-skills-editorial{padding:clamp(60px,7vw,105px) clamp(22px,5vw,86px);background:var(--bg-alt)}.mg-skills-editorial{background:var(--bg)}
+        .mg-editorial-section-head{border-top:1px solid var(--line);padding-top:24px;margin-bottom:38px}.mg-editorial-section-head h2{margin:12px 0 0}.mg-editorial-section-head>p:not(.mg-section-label){color:var(--soft);margin-top:16px;line-height:1.6}
+        .mg-career-row{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr) minmax(0,1.35fr);gap:clamp(18px,3vw,45px);padding:35px 0;border-top:1px solid var(--line)}.mg-career-row:last-child{border-bottom:1px solid var(--line)}
+        .mg-career-date{font-size:clamp(1.2rem,2.2vw,2rem);font-weight:600;color:var(--accent);letter-spacing:-.04em}.mg-career-arrangement{color:var(--soft);font-size:11px;line-height:1.5;margin-top:10px;text-transform:uppercase;letter-spacing:.1em}
+        .mg-career-row h3{font-size:clamp(1.4rem,2.4vw,2rem);font-weight:600;line-height:1.15;letter-spacing:-.03em}.mg-career-org,.mg-career-description{color:var(--body);font-size:15px;line-height:1.75}.mg-career-org{margin-top:10px}.mg-career-highlight{margin-top:15px;color:var(--accent);font-weight:600;font-size:13px}
+        .mg-skill-list details{border-top:1px solid var(--line)}.mg-skill-list details:last-child{border-bottom:1px solid var(--line)}.mg-skill-list summary{display:grid;grid-template-columns:45px 1fr 30px;align-items:center;gap:14px;padding:21px 0;cursor:pointer;list-style:none;color:var(--ink);font-weight:550;font-size:clamp(1.05rem,2.4vw,1.65rem)}.mg-skill-list summary::-webkit-details-marker{display:none}.mg-skill-number{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}.mg-skill-expand{color:var(--accent);text-align:center}.mg-skill-expand:before{content:'+'}.mg-skill-list details[open] .mg-skill-expand:before{content:'−'}
+        .mg-skill-body{padding:5px 0 28px 59px;display:grid;grid-template-columns:1fr 1fr;gap:30px;color:var(--body);font-size:15px;line-height:1.7}.mg-skill-body p+p{margin-top:8px}.mg-skill-body ul{display:flex;flex-wrap:wrap;gap:7px 18px;align-content:start}.mg-skill-body li{border-bottom:1px solid var(--line);padding:3px 0}
+        #certificates,#about,#contact{padding-top:clamp(55px,7vw,100px);padding-bottom:clamp(55px,7vw,100px)}
+        #certificates article{border-radius:0;box-shadow:none;background:transparent}#certificates article .btn-gold{border-radius:999px;box-shadow:none}
+        #about .panel,#contact form{box-shadow:none;border-radius:0}
+        @media(min-width:1000px){#home.mg-cover,:root[data-theme='light'] #home.mg-cover{min-height:100svh}}
+        @media(max-width:900px){#home.mg-cover,:root[data-theme='light'] #home.mg-cover{min-height:0;padding-top:108px}.mg-cover-grid{grid-template-columns:1fr;max-width:680px}.mg-cover-copy{padding:0}.mg-cover-name{font-size:clamp(3.2rem,13vw,7.2rem)}.mg-cover-figure{justify-self:start;max-width:400px}.mg-cover-footer{max-width:680px}.mg-work-featured{grid-template-columns:1fr}.mg-career-row{grid-template-columns:1fr 2fr}.mg-career-row>div:last-child{grid-column:2}.mg-skill-body{grid-template-columns:1fr;gap:14px}}
+        @media(max-width:540px){.mg-cover-name{font-size:clamp(2.7rem,12.4vw,4.7rem)}.mg-cover-coordinate{display:none}.mg-cover-footer{flex-wrap:wrap}.mg-cover-fields{font-size:9px;gap:7px}.mg-cover-social{gap:7px}.mg-cover-actions{gap:14px}.mg-work-grid{grid-template-columns:1fr}.mg-career-row{grid-template-columns:1fr;gap:12px}.mg-career-row>div:last-child{grid-column:1}.mg-skill-list summary{grid-template-columns:25px 1fr 22px;gap:8px}.mg-skill-body{padding-left:33px}}
+        @media(prefers-reduced-motion:reduce){.mg-cover-cta,.mg-work-image img{transition:none}.mg-work-image:hover img{transform:none}}
+`}</style>
 
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-g focus:px-5 focus:py-3 focus:text-sm focus:font-semibold c-on">{t.ui.skip}</a>
 
@@ -916,23 +1266,29 @@ function App() {
       </div>
 
       {/* ------------------------------ HEADER ------------------------------ */}
-      <header className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ${scrolled ? 'bd-s backdrop-blur-xl' : 'border-transparent'}`} style={{ background: scrolled ? 'var(--hdr)' : 'transparent' }}>
+      <header className={`mg-final-nav mg-editorial-nav geo-navbar fixed inset-x-0 top-0 z-[60] border-b transition-all duration-500 ${scrolled ? 'bd-s backdrop-blur-xl' : 'border-transparent'}`} style={{ background: 'var(--hdr)' }}>
         <div className={`mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-6 transition-all duration-500 lg:px-12 ${scrolled ? 'h-[72px]' : 'h-[96px]'}`}>
-          <a href="#home" aria-label={`${t.ui.portfolio} — Home`} className="group flex items-center gap-4">
-            <span className="font-display gh-fill grid h-11 w-11 place-items-center rounded-full border bd-x text-[19px] italic c-gold transition-all duration-500">MG</span>
-            <span className="hidden text-[14px] font-semibold uppercase tracking-[.22em] c-soft sm:block">{t.ui.portfolio}</span>
-          </a>
+          <a href="#home" className="mg-final-brand" aria-label="Geospatial Portfolio — Home"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="20" cy="20" r="16"/><ellipse cx="20" cy="20" rx="8" ry="16"/><path d="M4 20h32M8 11h24M8 29h24"/></svg><span>GEOSPATIAL<small>PORTFOLIO</small></span></a>
 
           <nav className="hidden items-center gap-5 xl:flex" aria-label="Main navigation">
-            {navHrefs.map((href, i) => (
-              <a
+            {[
+    ['#home', 'Home'],
+    ['#about', lang === 'it' ? 'Chi sono' : 'About'],
+    ['#education', lang === 'it' ? 'Formazione' : 'Education'],
+    ['#projects', lang === 'it' ? 'Progetti' : 'Projects'],
+    ['#experience', lang === 'it' ? 'Esperienza' : 'Experience'],
+    ['#skills', lang === 'it' ? 'Competenze tecniche' : 'Technical Skills'],
+    ['#certificates', lang === 'it' ? 'Certificati' : 'Certificates'],
+    ['#contact', lang === 'it' ? 'Contatti' : 'Contact']
+].map(([href, label]) => (
+    <a
                 key={href}
                 href={href}
                 onClick={() => setActiveSection(href)}
                 aria-current={activeSection === href ? 'location' : undefined}
-                className={`group relative py-2 text-[14px] font-medium uppercase tracking-[.09em] transition-colors duration-300 hv-hi focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--gold)] ${activeSection === href ? 'c-gold' : 'c-soft'}`}
+                className={`geo-nav-link group relative py-2 text-[14px] font-medium uppercase tracking-[.09em] transition-colors duration-300 hv-hi focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--gold)] ${activeSection === href ? 'c-gold' : 'c-soft'}`}
               >
-                {t.nav[i]}
+                {label}
                 <span aria-hidden="true" className={`absolute -bottom-0.5 left-1/2 h-px -translate-x-1/2 bg-g transition-all duration-500 ${activeSection === href ? 'w-full opacity-100' : 'w-0 opacity-0 group-hover:w-full group-hover:opacity-100'}`} />
               </a>
             ))}
@@ -981,7 +1337,7 @@ function App() {
       {/* mobile menu */}
       <div className={`fixed inset-0 z-[55] flex flex-col justify-center px-10 backdrop-blur-2xl transition-all duration-500 xl:hidden ${menuOpen ? 'visible opacity-100' : 'invisible opacity-0'}`} style={{ background: 'var(--hdr)' }}>
         <nav className="flex flex-col gap-2">
-          {navHrefs.map((href, i) => (
+          {navHrefs.map((href, i) => ({ href, i })).filter(({ href }) => ['#home', '#projects', '#about', '#experience', '#contact'].includes(href)).map(({ href, i }) => (
             <a
               key={href}
               href={href}
@@ -998,186 +1354,406 @@ function App() {
 
       <main id="main">
         {/* ------------------------------ HERO ------------------------------ */}
-        <section id="home" className="relative isolate overflow-hidden">
-          {/* Clean, solid gradient only: no decorative layers or SVG patterns. */}
+        <section id="home" data-final-hero="true" className="mg-final-hero">
+  <div className="mg-final-grid">
+    <figure className="mg-final-photo">
+      <div className="mg-final-photo-stage">
+        {!photoFailed ? <img src={publicAsset('/maryam-profile.png')} alt="Maryam Ghaderian" fetchPriority="high" decoding="async" onError={() => setPhotoFailed(true)} /> : <div className="mg-final-fallback">MG</div>}
+      </div>
+    </figure>
+    <div className="mg-final-copy">
+      <h1 className="mg-final-name"><span>Maryam</span><span>Ghaderian</span></h1>
+      <p className="mg-final-role">{lang === 'it' ? 'Analista GIS e telerilevamento' : 'GIS & Remote Sensing Analyst'}</p>
+      <p className="mg-final-message">{lang === 'it' ? 'Dai dati geospaziali alla comprensione ambientale' : 'Turning geospatial data into environmental insights'}</p>
+      
+<div className="mg-final-actions">
+  <a className="mg-final-secondary"
+     href={publicAsset('/Maryam_Ghaderian_CV.pdf')}
+     download="Maryam_Ghaderian_CV.pdf">
+    {t.ui.downloadCv}
+  </a>
+  <a className="mg-social-button"
+     href={contact.linkedin}
+     target="_blank"
+     rel="noopener noreferrer">
+    <SocialIcon name="linkedin" /> LinkedIn
+  </a>
+  <a className="mg-social-button"
+     href={contact.github}
+     target="_blank"
+     rel="noopener noreferrer">
+    <SocialIcon name="github" /> GitHub
+  </a>
+</div>
 
-          <div className="mx-auto grid max-w-[1500px] items-center gap-16 px-6 pb-24 pt-40 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-10 lg:px-12 lg:pb-32 lg:pt-44">
-            <div className="relative z-10 min-w-0">
-              <p className="hero-name-line font-display c-ink mt-0 text-[clamp(1.9rem,5.7vw,6.2rem)] font-medium leading-[.92] tracking-[-.03em]">
-                <span className="hero-name-effect gold-text inline-block">Maryam</span>{' '}
-                <span className="hero-name-effect gold-text ml-[.11em] inline-block italic">Ghaderian</span>
-              </p>
+    </div>
+  </div>
+  <a className="mg-final-scroll" href="#about">{lang === 'it' ? 'Scorri per esplorare' : 'Scroll to explore'}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+</section>
 
-              <Reveal delay={300}>
-                <h1 className="font-display c-ink mt-10 text-[clamp(1.6rem,2.6vw,2.5rem)] font-normal tracking-[-.01em]">{t.ui.role}</h1>
-                <h2 className="c-soft mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-medium uppercase tracking-[.18em]">
-                  {t.ui.sub1} <span className="c-gold">◆</span> {t.ui.sub2} <span className="c-gold">◆</span> {t.ui.sub3}
-                </h2>
-              </Reveal>
+<section id="about" className="relative py-20 lg:py-28">
+          <div aria-hidden="true" className="pointer-events-none absolute right-0 top-1/3 -z-10 h-[520px] w-[520px] rounded-full blur-[140px]" style={{ background: 'var(--glow)' }} />
+          <div className="mx-auto max-w-[1500px] px-6 lg:px-12">
+            
+<div className="mx-auto max-w-[1050px] py-10 lg:py-16">
 
-              <Reveal delay={420}>
-                <p className="font-display c-hi mt-10 text-[clamp(1.5rem,2.3vw,2.2rem)] italic leading-[1.25]">{t.ui.tagline}</p>
-                <p className="c-body mt-6 max-w-[640px] text-[clamp(1.02rem,1.25vw,1.18rem)] font-light leading-[1.9]">{t.ui.heroText}</p>
-              </Reveal>
+  
 
-              <Reveal delay={540} className="mt-12">
-                <div className="flex flex-wrap items-center gap-5">
-                  <Magnetic>
-                    <a href={publicAsset("/Maryam_Ghaderian_CV.pdf")} download="Maryam_Ghaderian_CV.pdf" aria-label={t.ui.downloadCv} className="btn-gold group inline-flex min-h-[56px] items-center justify-center gap-3 rounded-full px-9 text-[13px] font-semibold uppercase tracking-[.22em]">
-                      {t.ui.downloadCv} <IconArrow />
-                    </a>
-                  </Magnetic>
-                  <div className="flex items-center gap-3">
-                    {([{ name: 'linkedin', label: 'LinkedIn', url: contact.linkedin }, { name: 'github', label: 'GitHub', url: contact.github }] as { name: SocialName; label: string; url: string }[]).map(s => (
-                      <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="hv-fill flex h-[54px] w-[54px] items-center justify-center rounded-full border bd-x c-gold transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_10px_40px_-8px_var(--glow-gold)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gold-hi)]">
-                        <SocialIcon name={s.name} />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
+  <h2 className="c-ink text-center font-bold"
+      style={{
+        fontFamily: 'Sora, Inter, sans-serif',
+        fontSize: 'clamp(32px, 4vw, 64px)',
+        lineHeight: 1.15,
+        letterSpacing: '-0.04em'
+      }}>
+    {lang === 'it'
+      ? 'Scienze geospaziali e ingegneria ambientale'
+      : 'Connecting geospatial science and environmental engineering'}
+  </h2>
 
-              
-            </div>
+  <div className="mx-auto mt-8 h-[2px] w-[320px] max-w-full"
+       style={{background: theme === 'dark' ? '#8FD3B6' : '#24654F'}} />
 
-            {/* portrait */}
-            <Reveal delay={300} className="relative mx-auto w-full max-w-[430px] lg:justify-self-end">
-              <div className="relative">
+  <div className="c-body mx-auto mt-10 max-w-[820px] space-y-6 text-left"
+       style={{
+         fontFamily: 'Inter, sans-serif',
+         fontSize: 'clamp(16px, 1.25vw, 20px)',
+         lineHeight: 1.8
+       }}>
 
-                <div className="relative">
-                  <div aria-hidden="true" className="absolute -right-3 top-4 h-full w-full rounded-t-[999px] rounded-b-[28px] border bd-x opacity-35" />
-                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[999px] rounded-b-[28px] bg-gradient-to-b from-[var(--g2)] via-[var(--g1)] to-[var(--g2)] p-[2px] shadow-[0_40px_120px_-30px_var(--shadow),0_0_80px_-20px_var(--glow-gold)]">
-                    <div className="h-full w-full overflow-hidden rounded-t-[999px] rounded-b-[26px] bg-[var(--panel)]">
-                      {!photoFailed ? (
-                        <img src={publicAsset("/maryam-profile.png")} alt="Portrait of Maryam Ghaderian" className="h-full w-full object-cover object-[center_28%]" decoding="async" onError={() => setPhotoFailed(true)} />
-                      ) : (
-                        <div className="font-display c-gold grid h-full place-items-center text-[110px] italic">MG</div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
+    <p>{lang === 'it' ? "Utilizzo GIS e telerilevamento per affrontare problemi concreti legati al territorio, alle risorse idriche e all'ambiente. Lavoro con dati spaziali provenienti da diverse fonti per valutare le condizioni ambientali, individuare i cambiamenti nell'uso del suolo, analizzare i bacini idrografici e rappresentare i fenomeni spaziali." : "I am a GIS and Remote Sensing Analyst with a background in agritech, environmental, and water engineering. I use geospatial data to solve practical problems, monitor environmental changes, analyze watersheds, assess land use, and support agricultural applications."}</p>
+
+    <p>{lang === 'it' ? "Utilizzando immagini satellitari, LiDAR e database spaziali, realizzo mappe affidabili, analisi spaziali e applicazioni WebGIS interattive. La mia formazione in ingegneria ambientale e delle risorse idriche mi aiuta a comprendere i problemi alla base dei dati e a fornire informazioni utili per la gestione ambientale, la pianificazione territoriale e i processi decisionali." : "I work with satellite imagery, photogrammetric imagery, LiDAR point clouds, and spatial databases to process and integrate geospatial data, create accurate maps, and develop interactive WebGIS applications. My engineering background helps me apply geospatial technology to environmental management, land-use planning, precision agriculture, and natural resource management."}</p>
+
+  </div>
+</div>
+
+
+            
           </div>
-        </section>
+        
+</section>
+
+<section id="geospatial-motion" className="mg-earth-motion">
+
+  <video
+    className="mg-earth-video"
+    autoPlay
+    muted
+    loop
+    playsInline
+    preload="metadata"
+    poster={import.meta.env.BASE_URL + 'geospatial-earth.jpg'}
+    aria-hidden="true"
+  >
+    <source
+      src={import.meta.env.BASE_URL + 'geospatial-earth.webm'}
+      type="video/webm"
+    />
+  </video>
+
+  <div className="mg-earth-overlay" />
+
+  <div className="mg-earth-content">
+    
+<h2
+  className="mg-earth-animated-title"
+  ref={(node) => {
+    if (!node || node.dataset.revealReady) return;
+    node.dataset.revealReady = 'true';
+
+    if (!('IntersectionObserver' in window)) {
+      node.classList.add('is-visible');
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          node.classList.add('is-visible');
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(node);
+  }}
+>
+  <span>
+    {lang === 'it'
+      ? 'Comprendere la Terra'
+      : 'Understanding the Earth'}
+  </span>
+
+  <span className="mg-earth-highlight">
+    {lang === 'it'
+      ? 'attraverso i dati geospaziali'
+      : 'through geospatial data'}
+  </span>
+
+  <span>
+    {lang === 'it'
+      ? 'per decisioni migliori'
+      : 'for better decisions'}
+  </span>
+</h2>
+
+    <div className="mg-earth-line" />
+  </div>
+
+  <button
+    type="button"
+    className="mg-earth-control"
+    onClick={(e) => {
+      const video = e.currentTarget.parentElement?.querySelector('video');
+      if (!video) return;
+      if (video.paused) {
+        void video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    }}
+  >
+    {lang === 'it' ? 'Riproduci / Pausa' : 'Play / Pause'}
+  </button>
+
+  <a
+    className="mg-earth-credit"
+    href="https://svs.gsfc.nasa.gov/3639"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    NASA / GSFC Scientific Visualization Studio
+  </a>
+
+</section>
+
+<section id="education" className="mg-edu-v3 c-ink">
+  <h2>{lang === 'it' ? 'Formazione' : 'Education'}</h2>
+  <div className="mg-edu-divider" />
+
+  <div className="mg-edu-grid">
+    {[
+      ['2023–2026', 'MSc', 'Agritech Engineering',
+       'Politecnico di Torino', 'Turin, Italy'],
+      ['2018–2021', 'MSc', 'Environmental Engineering',
+       'Gorgan University of Agricultural Sciences & Natural Resources', 'Gorgan, Iran'],
+      ['2002–2007', 'BSc', 'Water Engineering',
+       'Gorgan University of Agricultural Sciences & Natural Resources', 'Gorgan, Iran']
+    ].map(([year, degree, name, university, location]) => (
+      <article className="mg-edu-card" key={year}>
+        <svg className="mg-edu-icon" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor"
+          strokeWidth="1.4" aria-hidden="true">
+          <path d="M2 9l10-5 10 5-10 5L2 9z"/>
+          <path d="M6 11v6c4 3 8 3 12 0v-6"/>
+          <path d="M22 9v8"/>
+        </svg>
+        <div className="mg-edu-year">{year}</div>
+        <div className="mg-edu-card-line" />
+        <p className="mg-edu-degree">
+          {degree === 'MSc' ? 'Master of Science' : 'Bachelor of Science'}
+        </p>
+        <h3>{name}</h3>
+        <p className="mg-edu-university">{university}</p>
+        <p className="mg-edu-location">{location}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+
+
 
         {/* Education — three verified degrees. The university names stay on one line on desktop. */}
-        <section aria-labelledby="education-heading" className="border-y bd-s bg-alt">
-          <div className="mx-auto max-w-[1500px] px-6 py-11 lg:px-12 lg:py-12">
-            <h2 id="education-heading" className="c-gold mb-8 text-[clamp(1.05rem,1.25vw,1.3rem)] font-semibold uppercase tracking-[.17em]">
-              {lang === 'it' ? 'Formazione' : 'Education'}
-            </h2>
-            <div className="grid gap-x-5 gap-y-8 lg:grid-cols-[.95fr_1.22fr_1.22fr] xl:gap-x-8">
-              <div className="min-w-0 border-l border-[var(--gold)]/70 pl-4 xl:pl-5">
-                <p className="c-ink text-[17px] font-medium leading-[1.45] xl:text-[19px]">MSc Agritech Engineering <span className="c-gold whitespace-nowrap">· 2026</span></p>
-                <p className="c-soft mt-2 text-[14px] leading-[1.6] lg:whitespace-nowrap xl:text-[15px]">Politecnico di Torino · Italy</p>
-              </div>
-              <div className="min-w-0 border-l border-[var(--gold)]/70 pl-4 xl:pl-5">
-                <p className="c-ink text-[17px] font-medium leading-[1.45] xl:text-[19px]">MSc Environmental Engineering <span className="c-gold whitespace-nowrap">· 2021</span></p>
-                <p className="c-soft mt-2 text-[13px] leading-[1.6] lg:whitespace-nowrap xl:text-[14px]" title="Gorgan University of Agricultural Sciences and Natural Resources, Iran">Gorgan University of Agricultural &amp; Natural Resources · Iran</p>
-              </div>
-              <div className="min-w-0 border-l border-[var(--gold)]/70 pl-4 xl:pl-5">
-                <p className="c-ink text-[17px] font-medium leading-[1.45] xl:text-[19px]">BSc Water Engineering <span className="c-gold whitespace-nowrap">· 2007</span></p>
-                <p className="c-soft mt-2 text-[13px] leading-[1.6] lg:whitespace-nowrap xl:text-[14px]" title="Gorgan University of Agricultural Sciences and Natural Resources, Iran">Gorgan University of Agricultural &amp; Natural Resources · Iran</p>
-              </div>
-            </div>
-          </div>
-        </section>
+        
 
         {/* ----------------------------- PROJECTS ----------------------------- */}
-        <section id="projects" className="relative py-20 lg:py-28">
-          <div className="mx-auto max-w-[1500px] px-6 lg:px-12">
-            <SectionHeading eyebrow="" title={t.ui.projectsTitle} />
+        <section id="projects" data-geo-gallery="true" className="mg-editorial-work">
+  <div className="mg-work-inner">
+    <div className="mg-work-heading">
+      <div><p className="mg-section-label">01 / {lang === 'it' ? 'Progetti' : 'Selected work'}</p>
+      <h2>{lang === 'it' ? 'Progetti' : 'Projects'}</h2></div>
+      <p>{lang === 'it' ? 'Analisi spaziale, osservazione della Terra e applicazioni WebGIS.' : 'Spatial analysis, Earth observation and WebGIS applications.'}</p>
+    </div>
+    
 
-            <div className="space-y-20 lg:space-y-28">
-              {projects.map((project, i) => {
-                const flip = i % 2 === 1
-                return (
-                  <article key={project.index} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-                    <Reveal className={flip ? 'lg:order-2 lg:col-span-7' : 'lg:col-span-7'}>
-                      <div className="shot-wrap relative">
-                        <div aria-hidden="true" className={`absolute -z-10 h-full w-full rounded-[6px] border bd ${flip ? '-left-4 top-4' : '-right-4 top-4'}`} />
-                        <div className="panel overflow-hidden rounded-[6px] border bd p-3 shadow-[0_40px_90px_-40px_var(--shadow)] sm:p-4">
-                          <div className={`bg-alt relative flex w-full items-center justify-center overflow-hidden rounded-[3px] ${project.index === '02' ? 'aspect-[10/7]' : 'aspect-[16/9]'}`}>
-                            {project.compare ? (
-                              <CompareSlider before={project.compare.before} after={project.compare.after} alt={project.title} labels={{ before: t.ui.cmpBefore, after: t.ui.cmpAfter, aria: t.ui.cmpAria }} />
-                            ) : project.image ? (
-                              <img src={project.image} alt={`${project.title} — actual project map or interface`} loading="lazy" decoding="async" className="shot block h-full w-full object-contain object-center" />
-                            ) : (
-                              <div className="h-full w-full bg-alt" aria-hidden="true" />
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </Reveal>
-
-                    <Reveal delay={150} className={flip ? 'lg:order-1 lg:col-span-5' : 'lg:col-span-5'}>
-                      <div className="relative">
-                        <p className="c-gold relative text-[11px] font-semibold uppercase tracking-[.32em]">{project.field}</p>
-                        <h3 className="font-display c-ink relative mt-5 text-[clamp(2.2rem,3.6vw,3.6rem)] font-medium leading-[1.06] tracking-[-.015em]">{project.title}</h3>
-                        <p className="c-body relative mt-6 text-[17px] font-normal leading-[1.8]">{project.description}</p>
-                        <p className="c-soft relative mt-5 border-l bd-x pl-4 text-[14px] leading-[1.7]">{project.detail}</p>
-                        <ul className="relative mt-6 flex flex-wrap gap-2" aria-label={`${project.title} tools`}>
-                          {project.tools.map(tool => (
-                            <li key={tool} className="c-hi rounded-full border bd px-4 py-1.5 text-[11px] font-medium uppercase tracking-[.16em]">{tool}</li>
-                          ))}
-                        </ul>
-                        {project.index === '02' && <ProjectLocationMap siteId="amatrice" lang={lang} />}
-                        {project.index === '03' && <ProjectLocationMap siteId="turin" lang={lang} />}
-                        {project.index === '01' && <ProjectLocationMap siteId="agrion" lang={lang} />}
-                        <div className="relative mt-10 flex flex-wrap items-center gap-4">
-                          <Magnetic>
-                            <button type="button" onClick={() => setSelectedProjectId(project.index)} className="btn-gold group inline-flex min-h-[52px] items-center gap-3 rounded-full px-8 text-[12px] font-semibold uppercase tracking-[.22em]">
-                              {t.ui.caseStudy} <IconArrow />
-                            </button>
-                          </Magnetic>
-                          <a href={project.linkedinPost} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} — LinkedIn`} className="btn-ghost group inline-flex min-h-[52px] items-center gap-3 rounded-full px-7 text-[12px] font-semibold uppercase tracking-[.22em]">
-                            {t.ui.linkedin} <IconArrow diagonal />
-                          </a>
-                          <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} — GitHub`} className="btn-ghost group inline-flex min-h-[52px] items-center gap-3 rounded-full px-7 text-[12px] font-semibold uppercase tracking-[.22em]">
-                            {t.ui.github} <IconArrow diagonal />
-                          </a>
-                        </div>
-                      </div>
-                    </Reveal>
-                  </article>
-                )
-              })}
-            </div>
-
+<div className="mg-work-grid">
+      {projects.map((project, i) => (
+        <article className={`mg-work-item ${i === 0 ? 'mg-work-featured' : ''}`} key={project.index}>
+          <button type="button" className="mg-work-image" onClick={() => setSelectedProjectId(project.index)} aria-label={t.ui.caseStudy + ': ' + project.title}>
+            <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
+          </button>
+          <div className="mg-work-caption">
+            <p className="mg-section-label">{project.index} / {project.field}</p>
+            <h3>{project.title}</h3>
+            <p className="mg-work-description">{project.description}</p>
+            <button type="button" className="mg-text-link" onClick={() => setSelectedProjectId(project.index)}>
+<span className="mg-case-label">
+  {lang === 'it' ? 'Vedi il progetto' : 'View case study'}
+  <span className="mg-case-arrow" aria-hidden="true">→</span>
+</span>
+</button>
           </div>
-        </section>
+        
+
+</article>
+      ))}
+    </div>
+    <ProjectLabHub lang={lang} entries={[
+{ id: 'atlas', label: lang === 'it' ? 'Atlante digitale' : 'Digital Atlas', content: (
+<div className="geo-atlas mt-0 rounded-2xl border bd bg-alt p-6 sm:p-10">
+
+      <div className="grid gap-10 lg:grid-cols-[.65fr_1.35fr]">
+
+        <div>
+          <p className="c-gold text-xs font-semibold uppercase tracking-[.2em]">
+            {lang === 'it' ? 'Atlante digitale' : 'Digital Atlas'}
+          </p>
+
+          <h3 className="font-body c-ink mt-4 text-3xl font-semibold tracking-tight">
+            {lang === 'it' ? 'Geografia dei progetti' : 'Geography of my work'}
+          </h3>
+
+          <p className="c-soft mt-4 text-sm leading-relaxed">
+            {lang === 'it'
+              ? 'Seleziona un progetto per esplorare la sua area di studio.'
+              : 'Select a project to explore its study area.'}
+          </p>
+
+          <div className="mt-8 grid gap-3">
+
+            {([
+              {id:'agrion', name:'Orchard WebGIS', place:'Manta, Cuneo'},
+              {id:'amatrice', name:'Amatrice InSAR', place:'Amatrice, Lazio'},
+              {id:'turin', name:'Turin–Po River', place:'Torino, Piemonte'}
+            ] as const).map(site => (
+
+              <button
+                key={site.id}
+                type="button"
+                aria-pressed={atlasSite === site.id}
+                onClick={() => setAtlasSite(site.id)}
+                className="geo-atlas-option flex items-center justify-between gap-4 rounded-xl border bd p-4 text-left transition"
+              >
+                <span>
+                  <span className="c-ink block text-sm font-semibold">
+                    {site.name}
+                  </span>
+                  <span className="c-soft mt-1 block text-xs">
+                    {site.place}
+                  </span>
+                </span>
+
+                <span className="c-gold">
+                  <IconArrow diagonal />
+                </span>
+              </button>
+
+            ))}
+          </div>
+        </div>
+
+        <div className="min-w-0">
+          
+          <EarthExplorer
+            site={SITES.find(site => site.id === atlasSite)!}
+            sites={SITES}
+            lang={lang}
+          />
+
+          <button
+            type="button"
+            onClick={() => setShowAtlasMap(v => !v)}
+            aria-expanded={showAtlasMap}
+            className="btn-ghost mt-4 rounded-lg px-5 py-3 text-sm"
+          >
+            {showAtlasMap
+              ? (lang === 'it' ? 'Nascondi mappa' : 'Hide detailed map')
+              : (lang === 'it' ? 'Mostra mappa' : 'Explore detailed map')}
+          </button>
+
+          {showAtlasMap && (
+            <ProjectLocationMap
+              key={atlasSite}
+              siteId={atlasSite}
+              lang={lang}
+            />
+          )}
+
+
+          <a
+            href={'https://www.openstreetmap.org/?mlat=' +
+              SITES.find(site => site.id === atlasSite)!.lat +
+              '&mlon=' +
+              SITES.find(site => site.id === atlasSite)!.lng +
+              '#map=12/' +
+              SITES.find(site => site.id === atlasSite)!.lat +
+              '/' +
+              SITES.find(site => site.id === atlasSite)!.lng}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="c-soft hv-gold mt-4 inline-flex items-center gap-2 text-xs"
+          >
+            {lang === 'it' ? 'Apri in OpenStreetMap' : 'Open in OpenStreetMap'}
+            <IconArrow diagonal />
+          </a>
+        </div>
+
+      </div>
+    </div>
+) },
+{ id: 'workflow', label: lang === 'it' ? 'Flusso di ricerca' : 'Research workflow', content: (
+<WorkflowExplorer lang={lang} />
+) },
+{ id: 'satellite', label: lang === 'it' ? 'Analisi satellitare' : 'Satellite analysis', content: (
+<SatelliteStudio lang={lang} />
+) },
+{ id: 'maps', label: lang === 'it' ? 'Collezione cartografica' : 'Map collection', content: (
+<CartographyGallery lang={lang} />
+) },
+]} />
+
+  </div>
+
+
+
+
+</section>
 
         {/* ---------------------------- EXPERIENCE ---------------------------- */}
-        <section id="experience" className="bg-alt relative py-20 lg:py-28">
-          <div aria-hidden="true" className="rule absolute inset-x-0 top-0" />
-          <div className="mx-auto max-w-[1500px] px-6 lg:px-12">
-            <SectionHeading eyebrow="" title={t.ui.expTitle} />
-            <div className="border-t bd">
-              {experience.map((job, i) => (
-                <Reveal key={job.period} delay={i * 80}>
-                  <article className="group grid items-start gap-6 border-b bd py-12 transition-colors duration-500 hover:bg-[var(--line-s)] lg:grid-cols-[205px_minmax(290px,1.05fr)_minmax(0,1.35fr)] lg:gap-x-10 lg:gap-y-6 lg:px-5 lg:py-12">
-                    <div className="min-w-0 lg:pt-[5px]">
-                      <p className="font-body c-hi text-[clamp(.95rem,1.07vw,1.12rem)] font-medium leading-[1.3] tracking-[-.015em] tabular-nums whitespace-nowrap">{job.period}</p>
-                      <p className="c-soft mt-4 text-[12px] font-semibold uppercase tracking-[.16em]">{job.arrangement}</p>
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="font-display c-ink text-[clamp(1.8rem,2.15vw,2.3rem)] font-medium leading-[1.16]">{job.title}</h3>
-                      <p className="c-gold mt-3 text-[15px] font-medium tracking-[.04em]">{job.organization}</p>
-                      {job.highlight && (
-                        <p className="c-hi mt-5 inline-block rounded-full border bd-x px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[.18em]">{job.highlight}</p>
-                      )}
-                    </div>
-                    <p className="c-body text-[16px] font-normal leading-[1.75]">{job.description}</p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
+        
+
+
+<section id="experience" className="mg-career-editorial">
+  <div className="mg-section-shell">
+    <div className="mg-editorial-section-head"><p className="mg-section-label">02 / {lang === 'it' ? 'Percorso professionale' : 'Professional journey'}</p><h2>{lang === 'it' ? 'Esperienza professionale' : 'Professional Experience'}</h2></div>
+    <div className="mg-career-list">
+      {experience.map(job => <article key={job.period} className="mg-career-row">
+        <div><p className="mg-career-date">{job.period}</p><p className="mg-career-arrangement">{job.arrangement}</p></div>
+        <div><h3>{job.title}</h3><p className="mg-career-org">{job.organization}</p>
+<span className="mg-career-location">
+  <svg width="15" height="15" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor"
+    strokeWidth="1.7" aria-hidden="true">
+    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+    <circle cx="12" cy="10" r="3"/>
+  </svg>
+  Iran
+</span>
+</div>
+        <div><p className="mg-career-description">{job.description}</p>{job.highlight && <p className="mg-career-highlight">{job.highlight}</p>}</div>
+      </article>)}
+    </div>
+  </div>
+</section>
+
 
         {/* --------------------------- CERTIFICATES --------------------------- */}
-        <section id="certificates" className="relative py-20 lg:py-28">
+        <SkillsConstellation skills={t.skills} lang={lang} />
+
+<section id="certificates" className="relative py-20 lg:py-28">
           <div className="mx-auto max-w-[1500px] px-6 lg:px-12">
             <SectionHeading eyebrow="" title={t.ui.certTitle} />
             <div className="grid gap-8 lg:grid-cols-3">
@@ -1208,66 +1784,10 @@ function App() {
         </section>
 
         {/* ------------------------------ SKILLS ------------------------------ */}
-        <section id="skills" className="bg-alt relative py-20 lg:py-28">
-          <div aria-hidden="true" className="rule absolute inset-x-0 top-0" />
-          <div className="mx-auto max-w-[1500px] px-6 lg:px-12">
-            <SectionHeading eyebrow="" title={t.ui.skillsTitle} />
-            <Reveal>
-              <div className="grid gap-px overflow-hidden rounded-[6px] border bd md:grid-cols-2 xl:grid-cols-3" style={{ background: 'var(--line)' }}>
-                {t.skills.map(skill => (
-                  <article key={skill.number} className="skill-card bg-alt group relative flex h-full flex-col p-7 sm:p-9">
-                    <div className="flex min-h-[55px] items-center justify-between gap-3">
-                      <span className="font-body c-gold shrink-0 text-[28px] font-medium leading-none tracking-[-.045em] tabular-nums opacity-95">{skill.number}</span>
-                      <span className="c-soft whitespace-nowrap text-right text-[10px] font-semibold uppercase leading-none tracking-[.08em] sm:text-[11px]">{skill.label}</span>
-                    </div>
-                    <h3 className="skill-card-title font-display c-ink mt-7 text-[clamp(1.75rem,2.1vw,2.1rem)] font-medium leading-[1.15]">{skill.title}</h3>
-                    <p className="c-body mt-4 text-[16px] font-normal leading-[1.75]">{skill.summary}</p>
-                    <ul className="mt-7 flex flex-wrap content-start gap-2.5" aria-label={`${skill.title} — ${t.ui.csTools}`}>
-                      {skill.tools.map(tool => (
-                        <li key={tool} className="skill-card-chip c-hi rounded-full border bd px-3.5 py-2 text-[13px] leading-[1.35] transition-colors duration-300 hv-bd">{tool}</li>
-                      ))}
-                    </ul>
-                    <span aria-hidden="true" className="absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-[var(--gold)] to-transparent transition-all duration-500 group-hover:w-full" />
-                  </article>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        
 
         {/* ------------------------------ ABOUT ------------------------------ */}
-        <section id="about" className="relative py-20 lg:py-28">
-          <div aria-hidden="true" className="pointer-events-none absolute right-0 top-1/3 -z-10 h-[520px] w-[520px] rounded-full blur-[140px]" style={{ background: 'var(--glow)' }} />
-          <div className="mx-auto max-w-[1500px] px-6 lg:px-12">
-            <SectionHeading eyebrow="" title={t.ui.aboutTitle} />
-            <div className="grid gap-14 lg:grid-cols-3 lg:gap-12">
-              {t.about.map((b, i) => (
-                <Reveal key={b.title} delay={i * 100}>
-                  <div className="h-full border-t bd-x pt-7">
-                    <h3 className="font-display c-ink mt-1 text-[clamp(1.8rem,2.2vw,2.4rem)] font-medium leading-[1.15]">{b.title}</h3>
-                    <p className="c-body mt-5 text-[16px] font-normal leading-[1.8]">{b.text}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-
-            <Reveal delay={100} className="mt-20">
-              <div className="panel rounded-[6px] border bd p-8 sm:p-12">
-                <div className="grid items-center gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
-                  <div>
-                    <p className="c-gold text-[11px] font-semibold uppercase tracking-[.3em]">{t.ui.availTitle}</p>
-                    <p className="font-display c-ink mt-3 text-[1.5rem] leading-[1.25]">{t.ui.availRoles}</p>
-                  </div>
-                  <ul className="flex flex-wrap gap-3" aria-label={t.ui.availTitle}>
-                    {t.chips.map(c => (
-                      <li key={c} className="c-hi rounded-full border bd-x px-6 py-3 text-[12px] font-semibold uppercase tracking-[.18em]">{c}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        
 
         {/* ----------------------------- CONTACT ----------------------------- */}
         <section id="contact" className="bg-alt relative py-20 lg:py-28">
@@ -1331,17 +1851,21 @@ function App() {
         </section>
       </main>
 
-      <footer aria-label="Site footer" className="border-t bd bg-page">
-        <div className="c-mute mx-auto flex max-w-[1500px] flex-col items-center justify-between gap-4 px-6 py-10 text-[11px] uppercase tracking-[.26em] sm:flex-row lg:px-12">
-          <span className="font-display c-gold text-[1.3rem] normal-case italic tracking-normal">Maryam Ghaderian</span>
-          <span>GIS · Remote Sensing · Earth Observation</span>
-          <a href="#home" className="transition-colors hv-gold">{t.ui.toTop}</a>
-        </div>
-      </footer>
+      
+<footer aria-label="Site footer" className="mg-final-footer">
+    <div className="mg-footer-inner">
+        <p>© {new Date().getFullYear()} Maryam Ghaderian</p>
+        <a href="#home">
+            {lang === 'it' ? 'Torna in alto' : 'Back to top'}
+            <span aria-hidden="true">↑</span>
+        </a>
+    </div>
+</footer>
+
 
       {/* ------------------------- CASE STUDY MODAL ------------------------- */}
       {selectedProject && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 backdrop-blur-md" style={{ background: 'var(--overlay)' }} role="dialog" aria-modal="true" aria-label={`${selectedProject.title} — ${t.ui.caseStudy}`} onClick={() => setSelectedProjectId(null)}>
+        <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 backdrop-blur-md" style={{ background: 'var(--overlay)' }} role="dialog" aria-modal="true" data-project-case-study="true" aria-label={`${selectedProject.title} — ${t.ui.caseStudy}`} onClick={() => setSelectedProjectId(null)}>
           <div className="relative max-h-[92vh] w-full max-w-6xl overflow-y-auto rounded-[10px] border bd-x bg-alt shadow-[0_40px_120px_var(--shadow)]" onClick={e => e.stopPropagation()}>
             <button type="button" onClick={() => setSelectedProjectId(null)} className="c-gold hv-fill absolute right-5 top-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border bd-x bg-alt text-[24px] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold-hi)]" aria-label={t.ui.csClose}>×</button>
             <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -1391,7 +1915,7 @@ function App() {
 
       {/* --------------------------- CERTIFICATE MODAL --------------------------- */}
       {selectedAlbum && selectedCertificate && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 backdrop-blur-md" style={{ background: 'var(--overlay)' }} role="dialog" aria-modal="true" aria-label={`${selectedAlbum.title} — ${t.ui.certTitle}`} onClick={() => setSelectedAlbumId(null)}>
+        <div data-certificate-modal="true" className="fixed inset-0 z-[80] flex items-center justify-center p-4 backdrop-blur-md" style={{ background: 'var(--overlay)' }} role="dialog" aria-modal="true" aria-label={`${selectedAlbum.title} — ${t.ui.certTitle}`} onClick={() => setSelectedAlbumId(null)}>
           <div className="relative max-h-[92vh] w-full max-w-6xl overflow-hidden rounded-[10px] border bd-x bg-alt shadow-[0_40px_120px_var(--shadow)]" onClick={e => e.stopPropagation()}>
             <button type="button" onClick={() => setSelectedAlbumId(null)} className="c-gold hv-fill absolute right-5 top-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border bd-x bg-alt text-[24px] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold-hi)]" aria-label={t.ui.closeCerts}>×</button>
             <div className="grid max-h-[92vh] grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_390px]">
