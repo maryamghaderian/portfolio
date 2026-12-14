@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Interactive LiDAR Viewer</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #0C1F1B;
+    color: #F4F6F2;
+    font-family: Arial, sans-serif;
+}
+
+.viewer {
+    padding: 22px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+h2 {
+    margin: 0 0 8px;
+    font-size: 26px;
+}
+
+.subtitle {
+    color: #9BB5A9;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+button {
+    background: #19372E;
+    border: 1px solid #47675B;
+    color: #8FD3B6;
+    border-radius: 7px;
+    padding: 12px 17px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background .2s;
+}
+
+button:hover {
+    background: #315548;
+    color: white;
+}
+
+button:focus-visible, .stage:focus-visible {
+    outline: 2px solid #8FD3B6;
+}
+
+.stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1200 / 570;
+    background: #0D1C28;
+    border: 1px solid #47675B;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.stage:active {
+    cursor: grabbing;
+}
+
+.stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    display: block;
+}
+
+.stage:fullscreen {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: #0D1C28;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: #8FD3B6;
+}
+
+.note {
+    margin-top: 16px;
+    color: #9BB5A9;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .viewer { padding: 12px; }
+    h2 { font-size: 20px; }
+    button { padding: 10px 12px; }
+}
+
+.settings-panel {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: #19372E;
+    border: 1px solid #47675B;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.settings-panel label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #8FD3B6;
+}
+
+.settings-panel select {
+    background: #0C1F1B;
+    border: 1px solid #47675B;
+    border-radius: 7px;
+    color: #F4F6F2;
+    padding: 10px 15px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.settings-panel select:focus-visible {
+    outline: 2px solid #8FD3B6;
+}
+
+.mg-visual-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto auto;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    background: #19372E;
+    border: 1px solid #47675B;
+    border-radius: 10px;
+}
+
+.mg-adjustment {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mg-adjustment label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mg-adjustment label span {
+    color: #8FD3B6;
+    font-variant-numeric: tabular-nums;
+}
+
+.mg-adjustment input {
+    width: 100%;
+    accent-color: #8FD3B6;
+    cursor: pointer;
+}
+
+.mg-auto-rotation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.mg-auto-rotation input {
+    width: 18px;
+    height: 18px;
+    accent-color: #8FD3B6;
+}
+
+@media (max-width: 900px) {
+    .mg-visual-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .mg-visual-controls {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mg-background-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    background: #19372E;
+    border: 1px solid #47675B;
+    border-radius: 10px;
+}
+
+.mg-background-label {
+    color: #8FD3B6;
+    font-size: 15px;
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+.mg-background-controls button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.mg-background-controls button span {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #84968D;
+    border-radius: 50%;
+}
+
+.mg-background-controls button[aria-pressed="true"] {
+    border-color: #8FD3B6;
+    background: #315548;
+    color: #FFFFFF;
+}
+
+#mg-background-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    transform-origin: center;
+}
+
+.settings-panel select:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+</style>
+</head>
+
+<body>
+<main class="viewer">
+
+<h2>Interactive 3D LiDAR Visualization</h2>
+
+<div class="subtitle">
+    Orchard Point Cloud | Image-Based 360° Exploration
+</div>
+
+<div class="settings-panel">
+        <label for="colorMode">Color Mode</label>
+    <select id="colorMode"
+            onchange="setColorMode(this.value)">
+        <option value="rgb">Natural RGB</option>
+        <option value="elevation">Elevation</option>
+        <option value="intensity">Intensity</option>
+    </select>
+
+    <label for="heightFilter">Elevation Filter</label>
+
+    <select id="heightFilter"
+            onchange="setHeightFilter(this.value)"
+            title="Relative elevation from minimum point Z">
+        <option value="all">All Points</option>
+        <option value="lower">Lower Section (0–2 m)</option>
+        <option value="upper">Upper Section (2–4.421 m)</option>
+    </select>
+
+    <label for="pointSize">Point Size</label>
+        <select id="pointSize"
+                onchange="setPointSize(this.value)">
+            <option value="2">Fine - 2 px</option>
+            <option value="4" selected>Medium - 4 px</option>
+            <option value="6">Large - 6 px</option>
+        </select>
+    </div>
+
+    
+<div id="mg-visual-controls" class="mg-visual-controls">
+
+    <div class="mg-adjustment">
+        <label for="brightness">
+            Brightness
+            <span id="brightnessValue">100%</span>
+        </label>
+        <input id="brightness" type="range"
+               min="50" max="180" step="5" value="100">
+    </div>
+
+    <div class="mg-adjustment">
+        <label for="contrast">
+            Contrast
+            <span id="contrastValue">100%</span>
+        </label>
+        <input id="contrast" type="range"
+               min="50" max="180" step="5" value="100">
+    </div>
+
+    <label class="mg-auto-rotation">
+        <input type="checkbox" id="autoRotation">
+        Auto Rotation
+    </label>
+
+    <button id="resetVisual" type="button">
+        Reset Settings
+    </button>
+
+</div>
+
+<div id="mg-background-controls"
+     class="mg-background-controls">
+
+    <span class="mg-background-label">
+        Background
+    </span>
+
+    <button type="button" data-bg="original"
+            aria-pressed="true">
+        <span style="background:#0B1722"></span>
+        Original
+    </button>
+
+    <button type="button" data-bg="#000000"
+            aria-pressed="false">
+        <span style="background:#000000"></span>
+        Black
+    </button>
+
+    <button type="button" data-bg="#19372E"
+            aria-pressed="false">
+        <span style="background:#19372E"></span>
+        Forest Green
+    </button>
+
+    <button type="button" data-bg="#E4E9E5"
+            aria-pressed="false">
+        <span style="background:#E4E9E5"></span>
+        Light Gray
+    </button>
+
+</div>
+<div class="toolbar">
+    <button onclick="view(70,30)">Oblique View</button>
+    <button onclick="view(90,90)">Top View</button>
+    <button onclick="view(90,0)">Side View</button>
+    <button onclick="changeZoom(0.25)">＋ Zoom</button>
+    <button onclick="changeZoom(-0.25)">− Zoom</button>
+    <button onclick="resetView()">Reset</button>
+    <button onclick="fullScreen()">Full Screen</button>
+</div>
+
+<div class="stage" id="stage" tabindex="0"
+     aria-label="Drag to rotate. Use arrow keys to change view.">
+    <img id="frame" draggable="false"
+         alt="Rendered LiDAR point cloud of the orchard">
+</div>
+
+<div class="info">
+    <span id="angle"></span>
+    <span id="zoomLevel"></span>
+</div>
+
+<div class="note">
+    Drag to rotate horizontally and vertically.
+    Click the viewer and scroll to zoom.
+    <br>
+    Visualization derived from 198,155 LiDAR points.
+    Original point cloud data are not distributed.
+    <br>
+    Elevation filters use relative point height and
+    predefined RGB renders with a 4 px point size.
+</div>
+
+<div class="note" id="status" role="status"></div>
+
+</main>
+
+<script>
+const stage = document.getElementById("stage");
+const frame = document.getElementById("frame");
+
+let yaw = 70;
+let pitch = 30;
+let zoom = 1;
+let pointSize = 4;
+let colorMode = "rgb";
+let heightFilter = "all";
+let previousColorMode = "rgb";
+let previousPointSize = 4;
+let dragging = false;
+
+let startX, startY, startYaw, startPitch;
+
+function render() {
+    const y = ((Math.round(yaw / 10) * 10) % 360 + 360) % 360;
+    const p = Math.max(0, Math.min(90,
+              Math.round(pitch / 30) * 30));
+
+    const folder = colorMode === "rgb"
+        ? (pointSize === 4
+            ? "orchard-views/"
+            : "orchard-views/size-" + pointSize + "/")
+        : "orchard-views/" + colorMode +
+          "/size-" + pointSize + "/";
+
+    const activeFolder = heightFilter === "all"
+        ? folder
+        : "orchard-views/height-" + heightFilter + "/";
+
+    const path = activeFolder + "yaw_" +
+        String(y).padStart(3, "0") +
+        "_pitch_" +
+        String(p).padStart(2, "0") + ".webp";
+
+    if (frame.getAttribute("src") !== path) {
+        frame.src = path;
+    }
+
+    frame.style.transform = "scale(" + zoom + ")";
+
+    document.getElementById("angle").textContent =
+        "Rotation: " + y + "°  |  Tilt: " + p + "°";
+
+    document.getElementById("zoomLevel").textContent =
+        "Zoom: " + Math.round(zoom * 100) + "%";
+}
+
+function view(y, p) {
+    yaw = y;
+    pitch = p;
+    zoom = 1;
+    render();
+}
+
+function changeZoom(delta) {
+    zoom = Math.max(1, Math.min(4, zoom + delta));
+    render();
+}
+
+function setColorMode(value) {
+        colorMode = value;
+        render();
+    }
+
+    function setPointSize(value) {
+        pointSize = Number(value);
+        render();
+    }
+
+    function setHeightFilter(value, update = true) {
+
+        if (heightFilter === "all" && value !== "all") {
+            previousColorMode = colorMode;
+            previousPointSize = pointSize;
+        }
+
+        if (value === "all" && heightFilter !== "all") {
+            colorMode = previousColorMode;
+            pointSize = previousPointSize;
+        }
+
+        heightFilter = value;
+
+        const filtered = value !== "all";
+
+        if (filtered) {
+            colorMode = "rgb";
+            pointSize = 4;
+        }
+
+        const color = document.getElementById("colorMode");
+        const size = document.getElementById("pointSize");
+
+        color.value = colorMode;
+        size.value = String(pointSize);
+
+        color.disabled = filtered;
+        size.disabled = filtered;
+
+        document.getElementById("heightFilter").value = value;
+
+        if (update) render();
+    }
+
+    function resetView() {
+        setHeightFilter("all", false);
+        colorMode = "rgb";
+        document.getElementById("colorMode").value = "rgb";
+        pointSize = 4;
+        document.getElementById("pointSize").value = "4";
+    view(70, 30);
+}
+
+async function fullScreen() {
+    try {
+        if (document.fullscreenElement) {
+            await document.exitFullscreen();
+        } else {
+            await stage.requestFullscreen();
+        }
+    } catch {
+        document.getElementById("status").textContent =
+            "Full screen is unavailable in this embedded view.";
+    }
+}
+
+stage.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+
+    stage.focus({preventScroll:true});
+    stage.setPointerCapture(e.pointerId);
+
+    dragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    startYaw = yaw;
+    startPitch = pitch;
+});
+
+stage.addEventListener("pointermove", e => {
+    if (!dragging) return;
+
+    yaw = startYaw + (e.clientX - startX) * 0.65;
+
+    pitch = Math.max(0, Math.min(90,
+        startPitch + (e.clientY - startY) * 0.5));
+
+    render();
+});
+
+for (const event of [
+    "pointerup", "pointercancel", "lostpointercapture"
+]) {
+    stage.addEventListener(event, () => {
+        dragging = false;
+    });
+}
+
+stage.addEventListener("wheel", e => {
+    if (document.activeElement !== stage) return;
+
+    e.preventDefault();
+    changeZoom(e.deltaY < 0 ? 0.15 : -0.15);
+}, {passive:false});
+
+stage.addEventListener("keydown", e => {
+    switch (e.key) {
+        case "ArrowLeft": yaw -= 10; break;
+        case "ArrowRight": yaw += 10; break;
+        case "ArrowUp": pitch = Math.min(90,pitch+30); break;
+        case "ArrowDown": pitch = Math.max(0,pitch-30); break;
+        default: return;
+    }
+    e.preventDefault();
+    render();
+});
+
+frame.addEventListener("error", () => {
+    document.getElementById("status").textContent =
+        "Unable to load this rendered view.";
+});
+
+frame.addEventListener("load", () => {
+    document.getElementById("status").textContent = "";
+});
+
+render();
+</script>
+
+<script id="mg-auto-height">
+function adjustViewerHeight() {
+    try {
+        const iframe = window.frameElement;
+        const viewer = document.querySelector(".viewer");
+
+        if (!iframe || !viewer || document.fullscreenElement)
+            return;
+
+        if (viewer.getBoundingClientRect().width === 0)
+            return;
+
+        const height = Math.ceil(
+            viewer.getBoundingClientRect().height
+        ) + 4;
+
+        iframe.style.setProperty(
+            "height", height + "px", "important"
+        );
+
+        iframe.style.setProperty(
+            "min-height", "0", "important"
+        );
+    } catch (e) {
+        console.warn("Viewer resize unavailable", e);
+    }
+}
+
+window.addEventListener("load", adjustViewerHeight);
+window.addEventListener("resize", adjustViewerHeight);
+
+document.addEventListener(
+    "fullscreenchange", adjustViewerHeight
+);
+
+new ResizeObserver(adjustViewerHeight).observe(
+    document.querySelector(".viewer")
+);
+
+requestAnimationFrame(adjustViewerHeight);
+</script>
+
+<script>
+(() => {
+    const b = document.getElementById("brightness");
+    const c = document.getElementById("contrast");
+    const a = document.getElementById("autoRotation");
+    const img = document.getElementById("frame");
+    const stage = document.getElementById("stage");
+
+    let rotationTimer = null;
+
+    function updateVisuals() {
+        img.style.filter =
+            `brightness(${b.value}%) contrast(${c.value}%)`;
+
+        document.getElementById(
+            "brightnessValue"
+        ).textContent = b.value + "%";
+
+        document.getElementById(
+            "contrastValue"
+        ).textContent = c.value + "%";
+    }
+
+    function stopRotation() {
+        clearInterval(rotationTimer);
+        rotationTimer = null;
+        a.checked = false;
+    }
+
+    function startRotation() {
+        clearInterval(rotationTimer);
+
+        rotationTimer = setInterval(() => {
+            if (document.hidden ||
+                stage.getBoundingClientRect().width === 0)
+                return;
+
+            yaw = (yaw + 10) % 360;
+            render();
+
+        }, 250);
+    }
+
+    function resetVisualSettings() {
+        b.value = 100;
+        c.value = 100;
+        stopRotation();
+        updateVisuals();
+    }
+
+    b.addEventListener("input", updateVisuals);
+    c.addEventListener("input", updateVisuals);
+
+    a.addEventListener("change", () => {
+        if (a.checked) startRotation();
+        else stopRotation();
+    });
+
+    stage.addEventListener("pointerdown", stopRotation);
+
+    document.getElementById("resetVisual")
+        .addEventListener("click", resetVisualSettings);
+
+    document.querySelector(
+        'button[onclick="resetView()"]'
+    )?.addEventListener("click", resetVisualSettings);
+
+    updateVisuals();
+})();
+</script>
+
+<script>
+(() => {
+
+    const stage = document.getElementById("stage");
+    const img = document.getElementById("frame");
+
+    const canvas = document.createElement("canvas");
+    canvas.id = "mg-background-canvas";
+    canvas.style.display = "none";
+    canvas.setAttribute("aria-hidden", "true");
+    stage.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d", {
+        willReadFrequently: true
+    });
+
+    let background = "original";
+
+    function syncAppearance() {
+        canvas.style.transform = img.style.transform;
+        canvas.style.filter = img.style.filter;
+    }
+
+    function redrawBackground() {
+
+        if (background === "original") {
+            canvas.style.display = "none";
+            img.style.opacity = "1";
+            stage.style.backgroundColor = "";
+            return;
+        }
+
+        if (!img.complete || !img.naturalWidth)
+            return;
+
+        try {
+
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+
+            ctx.drawImage(img, 0, 0);
+
+            const pixels = ctx.getImageData(
+                0, 0, canvas.width, canvas.height
+            );
+
+            const data = pixels.data;
+
+            const ref = ctx.getImageData(3, 3, 1, 1).data;
+
+            const r = ref[0];
+            const g = ref[1];
+            const b = ref[2];
+
+            for (let i = 0; i < data.length; i += 4) {
+
+                const difference = Math.max(
+                    Math.abs(data[i] - r),
+                    Math.abs(data[i+1] - g),
+                    Math.abs(data[i+2] - b)
+                );
+
+                if (difference <= 6) {
+                    data[i+3] = 0;
+                } else if (difference < 18) {
+                    data[i+3] = Math.round(
+                        255 * (difference - 6) / 12
+                    );
+                }
+            }
+
+            ctx.putImageData(pixels, 0, 0);
+
+            stage.style.backgroundColor = background;
+            img.style.opacity = "0";
+            canvas.style.display = "block";
+
+            syncAppearance();
+
+        } catch (error) {
+            canvas.style.display = "none";
+            img.style.opacity = "1";
+            console.warn("Background processing:", error);
+        }
+    }
+
+    function setBackground(value) {
+
+        background = value;
+
+        document.querySelectorAll(
+            "#mg-background-controls button"
+        ).forEach(button => {
+
+            button.setAttribute(
+                "aria-pressed",
+                String(button.dataset.bg === value)
+            );
+
+        });
+
+        redrawBackground();
+    }
+
+    document.querySelectorAll(
+        "#mg-background-controls button"
+    ).forEach(button => {
+
+        button.addEventListener("click", () => {
+            setBackground(button.dataset.bg);
+        });
+
+    });
+
+    img.addEventListener("load", redrawBackground);
+
+    img.addEventListener("error", () => {
+        canvas.style.display = "none";
+        img.style.opacity = "1";
+    });
+
+    new MutationObserver(syncAppearance).observe(img, {
+        attributes: true,
+        attributeFilter: ["style"]
+    });
+
+    document.getElementById("resetVisual")
+        ?.addEventListener("click", () => {
+            setBackground("original");
+        });
+
+    document.querySelector(
+        'button[onclick="resetView()"]'
+    )?.addEventListener("click", () => {
+        setBackground("original");
+    });
+
+})();
+</script>
+</body>
+</html>
